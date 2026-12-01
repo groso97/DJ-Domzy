@@ -31,7 +31,7 @@
 
 ---
 
-## STATUS (ažurirano 26.11.2026.)
+## STATUS (ažurirano 1.12.2026.)
 
 Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build uspješan). Ostalo je konfiguriranje Googleovih alata i kampanja – to se ne radi u kodu.
 
@@ -57,21 +57,30 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 - [x] Google Ads: račun otvoren, plaćanje postavljeno (Hrvatska, zona GMT+01:00)
 - [x] Vercel: `NEXT_PUBLIC_GTM_ID` postavljen (Production + Preview), redeploy napravljen
 
+**Blok A – provjere u Google Adsu/GA4 (gotovo 1.12.2026.):**
+- [x] Ads → Kampanje: nema nijedne kampanje (ništa za pauzirati)
+- [x] Ads → Postavke računa: valuta **EUR**, vremenska zona **GMT+01:00 srednjoeuropsko vrijeme**, **Automatsko označavanje uključeno**
+- [x] Ads → Naplata: naplata od 10 € bila je samo provjera kartice (stvarno skinuto 0 €); način plaćanja **naknadno plaćanje** (Google naplaćuje tek kad kampanje potroše)
+- [x] GA4: web tok **Dj Domza web** (`https://djdomza-eventi.hr`), stream ID `16423365250`, **Measurement ID `G-YRVG9JY6NP`** (javni ID, ugrađuje se u GTM)
+
+**Blok B – Search Console i domena (djelomično gotovo 1.12.2026.):**
+- [x] Search Console: svojstvo s prefiksom `https://djdomza-eventi.hr/`, vlasništvo potvrđeno, isti Google račun kao GA4 i Ads
+- [x] `sitemap.xml` poslan, status **Uspjeh** (8 adresa: početna, 4 landing stranice, privatnost, uvjeti, kolačići)
+- [x] Ručno zatraženo indeksiranje 4 landing stranica
+- [x] **Vercel domene popravljene:** glavna adresa je `https://djdomza-eventi.hr` (200); `www` i `http` preusmjeravaju 308 na nju; `gclid` ostaje očuvan kroz preusmjeravanje (provjereno iz terminala). Prije toga je bilo obrnuto (apex je preusmjeravao na `www`, a canonical/sitemap su pokazivali na apex)
+
 ### ⏳ Ostalo za napraviti (po redu)
 
-**A. Provjeriti odmah (5 min)**
-- [ ] Ads → Kampanje: nema aktivne kampanje (pauzirati ako je Google napravio pametnu)
-- [ ] Ads → Administrator → Postavke računa: valuta **EUR**, **Automatsko označavanje** uključeno
-- [ ] Ads → Naplata: provjeriti što je bio iznos od 10 € (kredit ili rezervacija kartice)
-- [ ] GA4: zapisati **Measurement ID** (`G-…`), Data retention 14 mjeseci
-- [ ] Rotirati/obrisati stari Resend ključ iz git povijesti ako se nađe račun na kojem postoji
+**A. Preostalo iz provjera**
+- [ ] GA4 → Administracija → Prikupljanje i izmjena podataka → **Zadržavanje podataka: 14 mjeseci** (nije potvrđeno da je postavljeno)
+- [ ] Resend: novi ključ je ranije zalijepljen u chat – preporuka rotirati ga (Resend → API Keys → novi ključ → Vercel → redeploy) i obrisati stari; stari ključ nije pronađen u Resendu
 
-**B. Search Console i povezivanje (korak 0.3, 1.5 – oko 1 h)**
-- [ ] Search Console: domena `djdomza-eventi.hr`, DNS TXT verifikacija kod registrara, submit `sitemap.xml`
-- [ ] Provjeriti u Vercelu da `www` preusmjerava na `djdomza-eventi.hr` (Final URL u oglasima bez `www`)
-- [ ] GA4 → Product links: povezati s Google Adsom (personalizirano oglašavanje uključeno)
-- [ ] GA4 → Product links: povezati sa Search Consoleom; Ads → Data manager: Search Console
-- [ ] Google Business Profile: napraviti/verificirati (kategorija DJ, service area Zagreb) i povezati s Adsom (Location asset)
+**B. Povezivanja i Business Profile (korak 1.5 – oko 30 min)**
+- [ ] GA4 → Administracija → Povezivanje proizvoda → **Veze s Google Adsom** (personalizirano oglašavanje uključeno)
+- [ ] GA4 → Povezivanje proizvoda → **Veze sa Search Consoleom** (svojstvo `https://djdomza-eventi.hr/`, tok Dj Domza web)
+- [ ] Ads → Alati → Povezani računi → **Search Console** (nije kritično za prve kampanje)
+- [ ] Google Business Profile: napraviti/verificirati (kategorija DJ, service area Zagreb) i povezati s Adsom (Location asset) – može se odgoditi, ne blokira konverzije
+- [ ] Za 1–2 tjedna: u Search Consoleu provjeriti jesu li se 4 landing stranice indeksirale
 
 **C. Konverzije u Google Adsu (sekcija 4.4 – oko 1 h)**
 - [ ] 4 konverzije: Upit – kontakt forma (50 €), Klik na telefon (30 €), Klik na WhatsApp (30 €), Klik na email (10 €, sekundarna); Count: One; Click-through window 90 dana; Data-driven
@@ -106,6 +115,8 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 - [ ] Maximize conversions (kad ima 15+ konverzija / 30 dana), remarketing, A/B test landing stranica
 
 ### Odstupanja od plana tijekom implementacije
+- Search Console je napravljen kao svojstvo s URL prefiksom (`https://djdomza-eventi.hr/`), ne kao svojstvo domene; za naše potrebe je dovoljno jer su sve adrese preusmjerene na tu jednu.
+- Vercel je izvorno imao `www` kao glavnu adresu (apex → `www`), što je bilo u suprotnosti s canonical oznakama i sitemapom; promijenjeno tako da je glavna adresa bez `www`. Final URL u oglasima mora biti `https://djdomza-eventi.hr/...`.
 - Hint "za brži odgovor" stavljen u label polja Telefon (a ne u placeholder) da se ne odrezuje na ~640 px širine.
 - `dj-domza.png` zamijenjen WebP-om (`public/dj-domza.webp`); Pioneer slika smanjena na 1200×1600.
 - `eslint.config.mjs` ignorira `.next`; `lint` skripta je `eslint .`.
