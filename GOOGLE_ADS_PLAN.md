@@ -31,7 +31,9 @@
 
 ---
 
-## STATUS (ažurirano 1.12.2026.)
+## STATUS (ažurirano 7.12.2026.)
+
+> **Sažetak za sutra:** u Adsu su konverzije gotove, a u GTM-u su složeni svi tagovi i okidači, ali container **još nije objavljen**. Slijedi: provjera naziva događaja u GA4 tagovima → varijable i uključivanje poboljšanih konverzija → QA u Pregledaj → **Publish** → (E) tekstovi/pravno → (F) kampanje. Detalji u blokovima C i D ispod.
 
 Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build uspješan). Ostalo je konfiguriranje Googleovih alata i kampanja – to se ne radi u kodu.
 
@@ -71,30 +73,54 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 
 ### ⏳ Ostalo za napraviti (po redu)
 
-**A. Preostalo iz provjera**
-- [ ] GA4 → Administracija → Prikupljanje i izmjena podataka → **Zadržavanje podataka: 14 mjeseci** (nije potvrđeno da je postavljeno)
-- [ ] Resend: novi ključ je ranije zalijepljen u chat – preporuka rotirati ga (Resend → API Keys → novi ključ → Vercel → redeploy) i obrisati stari; stari ključ nije pronađen u Resendu
+**A. Preostalo iz provjera (gotovo 7.12.2026.)**
+- [x] GA4 → Administracija → Prikupljanje i izmjena podataka → **Zadržavanje podataka: 14 mjeseci** (postavljeno)
+- [x] Resend: ključ ranije zalijepljen u chat **svjesno nije rotiran** – odluka vlasnika (7.12.2026.): ostaje postojeći ključ, nije bitno. (Rizik: ključ je u povijesti chata; po želji rotirati kasnije: Resend → API Keys → novi ključ → Vercel → redeploy → obrisati stari.)
 
 **B. Povezivanja i Business Profile (korak 1.5 – oko 30 min)**
-- [ ] GA4 → Administracija → Povezivanje proizvoda → **Veze s Google Adsom** (personalizirano oglašavanje uključeno)
-- [ ] GA4 → Povezivanje proizvoda → **Veze sa Search Consoleom** (svojstvo `https://djdomza-eventi.hr/`, tok Dj Domza web)
+- [x] GA4 → Administracija → Povezivanje proizvoda → **Veze s Google Adsom** (personalizirano oglašavanje uključeno) – gotovo 7.12.2026.
+- [x] GA4 → Povezivanje proizvoda → **Veze sa Search Consoleom** (svojstvo `https://djdomza-eventi.hr/`, tok Dj Domza web) – gotovo 7.12.2026.
 - [ ] Ads → Alati → Povezani računi → **Search Console** (nije kritično za prve kampanje)
 - [ ] Google Business Profile: napraviti/verificirati (kategorija DJ, service area Zagreb) i povezati s Adsom (Location asset) – može se odgoditi, ne blokira konverzije
 - [ ] Za 1–2 tjedna: u Search Consoleu provjeriti jesu li se 4 landing stranice indeksirale
 
-**C. Konverzije u Google Adsu (sekcija 4.4 – oko 1 h)**
-- [ ] 4 konverzije: Upit – kontakt forma (50 €), Klik na telefon (30 €), Klik na WhatsApp (30 €), Klik na email (10 €, sekundarna); Count: One; Click-through window 90 dana; Data-driven
-- [ ] Za svaku zapisati **Conversion ID (`AW-…`) i Conversion Label**
-- [ ] Goals → Settings → Enhanced conversions: ON, metoda Google Tag Manager (+ Enhanced conversions for leads)
+**C. Konverzije u Google Adsu (sekcija 4.4) – GOTOVO 7.12.2026.**
+- [x] 4 konverzije napravljene (čarobnjak: izvor *Konverzije na web-lokaciji*, način *Google upravitelj oznaka*; kategorije *Slanje obrasca za potencijalnog klijenta* i *Kontakt*): Upit – kontakt forma (50 €), Klik na telefon (30 €), Klik na WhatsApp (30 €), Klik na Email (10 €); Count: One; click-through 90 dana; view 1 dan; Data-driven
+- [x] Klik na Email postavljen kao **sekundarna** radnja (nije u optimizaciji licitiranja)
+- [x] Conversion ID je **`AW-18597631766`**; Labele nije trebalo prepisivati – tagovi su uvezeni u GTM izravno iz Adsa (vidi D)
+- [x] Čarobnjak završen s uključenim "Uključi poboljšane konverzije" (račun-razina)
+- [ ] Provjeriti: Goals → Settings → Enhanced conversions: ON i metoda **Google Tag Manager** (+ Enhanced conversions for leads)
+- Status konverzija je sada *Čekanje na konverzije* / *Zahtijeva pozornost* – to je normalno dok se GTM container ne objavi. Nakon Publisha, do 24–48 h prelazi u *Bilježi konverzije*.
 
-**D. GTM konfiguracija (sekcija 4.3 – oko 2 h)**
-- [ ] Varijable: Click URL, Click Text, Page Path; DLV `event_type`, `value`, `user_data.email`, `user_data.phone_number`; User-Provided Data
-- [ ] Triggeri: `CE - generate_lead`, `Click - tel`, `Click - WhatsApp`, `Click - mailto`
-- [ ] Tagovi: Google Tag (GA4 + Ads), Conversion Linker, 4 GA4 eventa (**bez `user_data`**), 4 Ads konverzijska taga (forma uz *Include user-provided data*)
-- [ ] Consent postavke tagova: built-in (ne "No additional consent required")
-- [ ] Tag Assistant QA po checklisti iz sekcije 11, zatim **Submit → Publish**
-- [ ] GA4: `generate_lead` označiti kao Key event; u Adsu primarne samo izravni Ads tagovi (ne uvoziti GA4 key evente kao primarne – dupliranje)
+**D. GTM konfiguracija (sekcija 4.3) – DJELOMIČNO GOTOVO 7.12.2026.**
+
+⚠️ **Radni GTM spremnik je `Dj Domza` – `GTM-MSZV8M3N`** (taj je u Vercelu kao `NEXT_PUBLIC_GTM_ID`). Na računu postoje i `GTM-KC32ZPPP` (Dj Domza web) i `GTM-MJVR585G` (djdomza-eventi.hr) – **ne koristiti**, mogu se kasnije obrisati. Sve radi se u *Default Workspace*.
+
+Napravljeno u radnom prostoru (još **NIJE objavljeno** – Submit/Publish nije kliknut):
+- [x] Ugrađene varijable uključene: Click URL, Click Text, Page Path (+ Page URL/Hostname, Referrer, Event)
+- [x] Okidači (4): `CE - generate_lead` (Custom Event `generate_lead`), `Click - tel` (Just Links, Click URL počinje s `tel:`), `Click - WhatsApp` (Click URL **sadrži** `wa.me`), `Click - mailto` (Click URL počinje s `mailto:`); wait for tags 2000 ms, "Check validation" isključen, uz uvjet `Page Path sadrži /`
+- [x] Ads konverzijski tagovi (4, uvezeni iz Adsa preko "Kopiraj vezu"): `Upit – kontakt forma` → CE - generate_lead; `Klik na telefon` → Click - tel; `Klik na WhatsApp` → Click - WhatsApp; `Klik na Email` → Click - mailto
+- [x] `Google Ads AW-18597631766` (Google tag, Initialization – All Pages; već postojao)
+- [x] `Google oznaka - GA4` (`G-YRVG9JY6NP`, Initialization – All Pages)
+- [x] 4 GA4 taga: `GA4 - generate_lead` (CE - generate_lead), `GA4 - phone_click` (Click - tel), `GA4 - whatsapp_click` (Click - WhatsApp), `GA4 - email_click` (Click - mailto)
+- [x] Conversion Linker **preskočen** – u GTM-u je "Poveznica konverzije" označena kao legacy, funkciju preuzima Google tag
+- [x] Consent: tagovi koriste built-in provjere privole (ad_storage, analytics_storage, ad_user_data, ad_personalization)
+
+**ZA SUTRA – ostalo u GTM-u, redom:**
+- [ ] **Provjeriti polje "Naziv događaja" u sva 4 GA4 taga** – GTM ga sam popuni nazivom taga (npr. `GA4 - phone_click`); mora pisati samo `generate_lead` / `phone_click` / `whatsapp_click` / `email_click`
+- [ ] Provjeriti `GA4 - generate_lead`: parametri `event_type = {{DLV - event_type}}`, `value = {{DLV - value}}`, `currency = EUR` (bez `user_data`!). Provjeriti da u Varijable postoje `DLV - event_type` i `DLV - value` (Data Layer Variable, verzija 2). Za `GA4 - phone_click` dodati parametar `link_url = {{Click URL}}`
+- [ ] Varijable za poboljšane konverzije: `DLV - user_data.email` (`user_data.email`), `DLV - user_data.phone_number` (`user_data.phone_number`), pa **User-Provided Data** (ručna konfiguracija: Email = `{{DLV - user_data.email}}`, Telefon = `{{DLV - user_data.phone_number}}`)
+- [ ] Na tagu `Upit – kontakt forma` označiti **Uključi podatke koje je dostavio korisnik s web-lokacije** i odabrati varijablu `User-Provided Data` (samo na ovom tagu)
+- [ ] **QA u Pregledaj (Tag Assistant)** po checklisti iz sekcije 11 (privola denied/granted, forma uspjeh + greška, klik tel/WhatsApp/email, gclid u emailu); provjeriti i GA4 → DebugView
+- [ ] **Submit → Publish** (naziv verzije npr. "Ads konverzije v1")
+- [ ] GA4 → Administracija → Događaji: `generate_lead` označiti kao **Ključni događaj**; u Adsu ostaju primarne samo izravne Ads konverzije (ne uvoziti GA4 key evente kao primarne – dupliranje)
 - [ ] Test na pravom mobitelu (iOS Safari + Android Chrome); u pregledniku isključiti McAfee WebAdvisor pri testiranju
+- [ ] Nakon 24–48 h u Adsu provjeriti da konverzije više nisu *Neprovjereno / Čekanje*; nakon par dana Goals → Settings → Enhanced conversions → Dijagnostika
+
+**Savjeti za rad (naučeno 7.12.2026.):**
+- Link "Kopiraj vezu" iz Adsa u GTM-u otvarati u **anonimnom prozoru** prijavljenom samo kao Google račun vlasnika (inače GTM otvori pogrešan račun i izgubi parametre); u uvozu birati spremnik `GTM-MSZV8M3N` → **Postojeći** → Default Workspace
+- Prva konverzija u novoj kategoriji ne može biti sekundarna – sekundarna se postavlja naknadno (Uredi postavke)
+- Nazivi parametara u GA4 tagu mogu se **upisati ručno** (padajući popis nudi samo stare UA nazive `event_action` itd.)
 
 **E. Pravno i tekstovi (prije ili uz pokretanje)**
 - [ ] Pročitati i potvrditi tekstove landing stranica; `TODO(vlasnik)` u `config/landing-pages.ts` (odgovor o nastupima izvan Zagreba i putnim troškovima)
@@ -1165,3 +1191,54 @@ Na kraju agent vraća:
 4. Koje ručne provjere su odrađene, a koje ostaju vlasniku.
 5. **Sve `TODO(vlasnik)` oznake** s datotekom i linijom (tekstovi landing stranica, pravni tekstovi, nesigurne tvrdnje).
 6. Što ostaje ručno vlasniku: rotacija Resend ključa, `NEXT_PUBLIC_GTM_ID` u Vercelu, GTM konfiguracija (4.3), konverzije u Adsu (4.4), Search Console DNS verifikacija (0.3), kampanje (10), QA s Tag Assistantom (11), push/deploy.
+
+---
+
+## 17. Cjenik i ponuda klijentu (procjena)
+
+> Procjena, a ne tržišna činjenica. Brojke prilagoditi odnosu s klijentom, roku i opsegu. Klijent je DJ (jedan obrt, mali budžet: oglasi 450–900 €/mj).
+
+### 17.1 Preporučena jednokratna cijena
+**≈ 2.000 € (bez PDV-a)**, raspon **1.500–2.500 €**.
+
+**Obrazloženje:**
+- Procjena rada je 45–75 sati; pri 35–45 €/h to je 1.600–3.400 €, pa je fiksnih ~2.000 € u donjem dijelu raspona.
+- Klijent je jedan DJ s malim oglasnim budžetom – cijena iznad ~3.000 € bi mu teško bila opravdiva.
+- Ispod ~1.500 € radite ispod vrijednosti isporučenog (kod + mjerenje + landing stranice + kampanje).
+- Vrijednost za klijenta: jedan vjenčani angažman vrijedi nekoliko stotina eura, a sustav donosi i **mjeri** upite, pa se ulaganje brzo vraća.
+
+### 17.2 Razrada po stavkama (za ponudu)
+| Stavka | Cijena |
+|---|---|
+| Tehnička priprema (consent, GTM, mjerenje, brzina, strukturirani podaci) | 700 € |
+| 4 landing stranice (tekst + kod, FAQ, sticky CTA, sitemap) | 700 € |
+| Računi, povezivanja, konverzije u Adsu | 250 € |
+| Postavljanje kampanja (ključne riječi, oglasi, assets) | 350 € |
+| **Ukupno** | **2.000 €** |
+
+Razdvajanje omogućuje klijentu da izbaci stavku (npr. landing stranice) umjesto da odbije cijeli posao.
+
+### 17.3 Što paket uključuje (kratko, za klijenta)
+- **Tehnička priprema web stranice:** privola za kolačiće (Prihvati / Odbij / Postavke) usklađena s Googleovim Consent Modeom v2, brže učitavanje slika, strukturirani podaci za Google (LocalBusiness, FAQ).
+- **Mjerenje:** Google Tag Manager, Google Analytics 4, praćenje upita preko forme, poziva, WhatsAppa i emaila kao konverzija u Google Adsu; zapis izvora upita (kampanja, oglas) u emailu.
+- **4 landing stranice** po usluzi: vjenčanja, domjenci, rođendani, djevojačke/momačke – sa recenzijama, FAQ-om, galerijom i formom s predodabranom vrstom događaja; sticky gumb Nazovi / WhatsApp na mobitelu.
+- **Google računi i povezivanja:** Google Ads, GA4, GTM, Search Console, povezivanje računa (Business Profile po dogovoru).
+- **Kampanje u Google Adsu:** pretraživačke kampanje po uslugama (domjenci, vjenčanja, brand), ključne riječi, negativne ključne riječi, tekstovi oglasa, dodaci (sitelinks, callouts, poziv), lokacija i jezik, strategija licitiranja.
+- **Testiranje** svih konverzija prije pokretanja i kratka uputa klijentu.
+- **Nacrt** pravnih tekstova (kolačići, privatnost) – pravni pregled radi odvjetnik.
+
+### 17.4 Što paket NE uključuje (definirati u ugovoru)
+- Oglasni budžet (plaća klijent izravno Googleu).
+- Jamstvo rezultata (broj upita, cijena po upitu).
+- Pravni pregled tekstova, fotografiranje/snimanje, redizajn stranice, izmjene tekstova nakon 2 kruga revizija.
+- Mjesečno vođenje kampanja (zaseban paket, vidi 17.5).
+
+### 17.5 Mjesečno vođenje (opcionalno, zaseban paket)
+Tjedni pregled upita i negativne riječi, provjera konverzija, prilagodba budžeta po sezoni, kratak izvještaj: ukupno 2–4 h mjesečno.
+- **Minimalno:** 50–100 €/mj (mjesečni pregled + budžet).
+- **Standardno:** 150–300 €/mj (tjedni pregled + izvještaj + manje izmjene).
+- Savjet: prvih 30 dana nakon pokretanja uključiti jedan pregled (1–2 h) u jednokratnu cijenu, a dalje ponuditi mjesečni paket.
+
+### 17.6 Kada ići niže / više
+- **Niže (1.200–1.500 €):** poznanik/referenca ili bez landing stranica i pravnih nacrta.
+- **Više (2.500–3.000 €):** hitan rok, uključen offline import i uvježbavanje klijenta, ili ugovor bez mjesečnog paketa.
