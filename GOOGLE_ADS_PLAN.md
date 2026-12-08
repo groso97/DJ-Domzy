@@ -31,9 +31,9 @@
 
 ---
 
-## STATUS (ažurirano 7.12.2026.)
+## STATUS (ažurirano 8.12.2026.)
 
-> **Sažetak za sutra:** u Adsu su konverzije gotove, a u GTM-u su složeni svi tagovi i okidači, ali container **još nije objavljen**. Slijedi: provjera naziva događaja u GA4 tagovima → varijable i uključivanje poboljšanih konverzija → QA u Pregledaj → **Publish** → (E) tekstovi/pravno → (F) kampanje. Detalji u blokovima C i D ispod.
+> **Sažetak:** GTM container `GTM-MSZV8M3N` je **objavljen 8.12.2026. u 11:14 kao Verzija 2 „Ads konverzije v1"** (11 oznaka, 4 okidača, 12 varijabli); QA u Pregledaj prošao. Slijedi: GA4 ključni događaj `generate_lead` → provjera poboljšanih konverzija u Adsu → test na mobitelu → nakon 24–48 h status konverzija → (E) tekstovi/pravno → (F) kampanje. Detalji u blokovima C i D ispod.
 
 Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build uspješan). Ostalo je konfiguriranje Googleovih alata i kampanja – to se ne radi u kodu.
 
@@ -86,17 +86,18 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 
 **C. Konverzije u Google Adsu (sekcija 4.4) – GOTOVO 7.12.2026.**
 - [x] 4 konverzije napravljene (čarobnjak: izvor *Konverzije na web-lokaciji*, način *Google upravitelj oznaka*; kategorije *Slanje obrasca za potencijalnog klijenta* i *Kontakt*): Upit – kontakt forma (50 €), Klik na telefon (30 €), Klik na WhatsApp (30 €), Klik na Email (10 €); Count: One; click-through 90 dana; view 1 dan; Data-driven
+- ℹ️ **Vrijednosti konverzija (50 / 30 / 30 / 10 €) nisu cijene ni trošak** – to su naše procjene važnosti koje Ads koristi u izvješćima (vrijednost konverzija, ROAS) i kasnije za optimizaciju. Ne naplaćuju se; Google naplaćuje samo klikove na oglase. Kad vlasnik zna prosječnu vrijednost jednog upita (koliko upita završi rezervacijom i za koliko novca), vrijednosti prilagoditi
 - [x] Klik na Email postavljen kao **sekundarna** radnja (nije u optimizaciji licitiranja)
 - [x] Conversion ID je **`AW-18597631766`**; Labele nije trebalo prepisivati – tagovi su uvezeni u GTM izravno iz Adsa (vidi D)
 - [x] Čarobnjak završen s uključenim "Uključi poboljšane konverzije" (račun-razina)
 - [ ] Provjeriti: Goals → Settings → Enhanced conversions: ON i metoda **Google Tag Manager** (+ Enhanced conversions for leads)
 - Status konverzija je sada *Čekanje na konverzije* / *Zahtijeva pozornost* – to je normalno dok se GTM container ne objavi. Nakon Publisha, do 24–48 h prelazi u *Bilježi konverzije*.
 
-**D. GTM konfiguracija (sekcija 4.3) – DJELOMIČNO GOTOVO 7.12.2026.**
+**D. GTM konfiguracija (sekcija 4.3) – GOTOVO I OBJAVLJENO 8.12.2026. (Verzija 2 „Ads konverzije v1")**
 
 ⚠️ **Radni GTM spremnik je `Dj Domza` – `GTM-MSZV8M3N`** (taj je u Vercelu kao `NEXT_PUBLIC_GTM_ID`). Na računu postoje i `GTM-KC32ZPPP` (Dj Domza web) i `GTM-MJVR585G` (djdomza-eventi.hr) – **ne koristiti**, mogu se kasnije obrisati. Sve radi se u *Default Workspace*.
 
-Napravljeno u radnom prostoru (još **NIJE objavljeno** – Submit/Publish nije kliknut):
+Napravljeno u radnom prostoru i objavljeno:
 - [x] Ugrađene varijable uključene: Click URL, Click Text, Page Path (+ Page URL/Hostname, Referrer, Event)
 - [x] Okidači (4): `CE - generate_lead` (Custom Event `generate_lead`), `Click - tel` (Just Links, Click URL počinje s `tel:`), `Click - WhatsApp` (Click URL **sadrži** `wa.me`), `Click - mailto` (Click URL počinje s `mailto:`); wait for tags 2000 ms, "Check validation" isključen, uz uvjet `Page Path sadrži /`
 - [x] Ads konverzijski tagovi (4, uvezeni iz Adsa preko "Kopiraj vezu"): `Upit – kontakt forma` → CE - generate_lead; `Klik na telefon` → Click - tel; `Klik na WhatsApp` → Click - WhatsApp; `Klik na Email` → Click - mailto
@@ -106,15 +107,18 @@ Napravljeno u radnom prostoru (još **NIJE objavljeno** – Submit/Publish nije 
 - [x] Conversion Linker **preskočen** – u GTM-u je "Poveznica konverzije" označena kao legacy, funkciju preuzima Google tag
 - [x] Consent: tagovi koriste built-in provjere privole (ad_storage, analytics_storage, ad_user_data, ad_personalization)
 
-**ZA SUTRA – ostalo u GTM-u, redom:**
-- [ ] **Provjeriti polje "Naziv događaja" u sva 4 GA4 taga** – GTM ga sam popuni nazivom taga (npr. `GA4 - phone_click`); mora pisati samo `generate_lead` / `phone_click` / `whatsapp_click` / `email_click`
-- [ ] Provjeriti `GA4 - generate_lead`: parametri `event_type = {{DLV - event_type}}`, `value = {{DLV - value}}`, `currency = EUR` (bez `user_data`!). Provjeriti da u Varijable postoje `DLV - event_type` i `DLV - value` (Data Layer Variable, verzija 2). Za `GA4 - phone_click` dodati parametar `link_url = {{Click URL}}`
-- [ ] Varijable za poboljšane konverzije: `DLV - user_data.email` (`user_data.email`), `DLV - user_data.phone_number` (`user_data.phone_number`), pa **User-Provided Data** (ručna konfiguracija: Email = `{{DLV - user_data.email}}`, Telefon = `{{DLV - user_data.phone_number}}`)
-- [ ] Na tagu `Upit – kontakt forma` označiti **Uključi podatke koje je dostavio korisnik s web-lokacije** i odabrati varijablu `User-Provided Data` (samo na ovom tagu)
-- [ ] **QA u Pregledaj (Tag Assistant)** po checklisti iz sekcije 11 (privola denied/granted, forma uspjeh + greška, klik tel/WhatsApp/email, gclid u emailu); provjeriti i GA4 → DebugView
-- [ ] **Submit → Publish** (naziv verzije npr. "Ads konverzije v1")
+- [x] 8.12.2026.: GA4 tagovi provjereni (nazivi događaja bez prefiksa; `GA4 - generate_lead` ima `event_type`, `value`, `currency=EUR`, bez `user_data`)
+- [x] Varijable napravljene: `DLV - event_type`, `DLV - value`, `DLV - user_data.email`, `DLV - user_data.phone_number`, `User-Provided Data` (ručna konfiguracija)
+- [x] **Poboljšane konverzije:** na novom Ads tagu kvačica „Include user-provided data" **ne postoji**. Rješenje: zaseban tag **`Ads - User-provided Data (forma)`** (tip *Google Ads User-provided Data Event*, ID konverzije `18597631766`, podaci `{{User-Provided Data}}`, okidač `CE - generate_lead`, **prioritet aktiviranja 10** da se aktivira prije konverzije, „Jednom po događaju"). `Upit – kontakt forma` ostaje bez ikakve opcije za korisničke podatke
+- [x] **QA u Pregledaj (8.12.2026.):** aktivirano svih 11 tagova po 1 put; `generate_lead` nosi `event_type`, `value=50` i `User-Provided Data` (email, telefon, način MANUAL). **Nije testirano:** consent denied, neuspjela forma, GA4 DebugView, mobitel
+- [x] **Submit → Publish** napravljen: Verzija 2 „Ads konverzije v1", 8.12.2026. 11:14
+
+**ZA SUTRA – ostalo, redom:**
 - [ ] GA4 → Administracija → Događaji: `generate_lead` označiti kao **Ključni događaj**; u Adsu ostaju primarne samo izravne Ads konverzije (ne uvoziti GA4 key evente kao primarne – dupliranje)
+- [ ] Ads → Goals → Settings → Enhanced conversions: ON, metoda Google Tag Manager (blok C)
 - [ ] Test na pravom mobitelu (iOS Safari + Android Chrome); u pregledniku isključiti McAfee WebAdvisor pri testiranju
+- [ ] Opcionalno: QA za privolu *denied* i neuspjelu formu (`generate_lead` se ne smije pojaviti)
+- ℹ️ Test lead iz QA-a (8.12.2026., poslan s testnim e-mailom i telefonom) stigao je vlasniku na mail i može se pojaviti kao konverzija u Adsu – ignorirati
 - [ ] Nakon 24–48 h u Adsu provjeriti da konverzije više nisu *Neprovjereno / Čekanje*; nakon par dana Goals → Settings → Enhanced conversions → Dijagnostika
 
 **Savjeti za rad (naučeno 7.12.2026.):**
@@ -545,7 +549,7 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
 | `GA4 - phone_click` | GA4 Event | Click - tel | `phone_click`, param `link_url={{Click URL}}` |
 | `GA4 - whatsapp_click` | GA4 Event | Click - WhatsApp | `whatsapp_click` |
 | `GA4 - email_click` | GA4 Event | Click - mailto | `email_click` |
-| `Ads - Conv - Upit forma` | Google Ads Conversion Tracking | CE - generate_lead | Conversion ID + Label iz Adsa, Value `{{DLV - value}}`, Currency EUR, ✅ *Include user-provided data* → `{{User-Provided Data}}` |
+| `Ads - Conv - Upit forma` | Google Ads Conversion Tracking | CE - generate_lead | Conversion ID + Label iz Adsa, Value `{{DLV - value}}`, Currency EUR, (u novom GTM-u nema opcije *Include user-provided data* – koristi se zaseban tag *Ads - User-provided Data (forma)*, vidi blok D) |
 | `Ads - Conv - Klik telefon` | Google Ads Conversion Tracking | Click - tel | ID + Label |
 | `Ads - Conv - Klik WhatsApp` | Google Ads Conversion Tracking | Click - WhatsApp | ID + Label |
 | `Ads - Conv - Klik email` | Google Ads Conversion Tracking | Click - mailto | ID + Label |
@@ -566,7 +570,7 @@ Zatim Goals → **Settings → Enhanced conversions** → ON → metoda **Google
 ## 7. Korak 5 – Enhanced conversions + GCLID (kvaliteta leadova)
 
 ### 5.1 Enhanced conversions
-Već pokriveno u 4.2 b) i 4.3 (`user_data` + *Include user-provided data*). Google hashira email/telefon (SHA-256) i spaja ih s prijavljenim Google korisnicima → vraća dio konverzija koje kolačići ne uhvate (Safari, odbijen consent, više uređaja). Šalje se samo ako je `ad_user_data = granted`.
+Već pokriveno u 4.2 b) i 4.3 (`user_data` + zaseban tag *Google Ads User-provided Data Event* s prioritetom 10). Google hashira email/telefon (SHA-256) i spaja ih s prijavljenim Google korisnicima → vraća dio konverzija koje kolačići ne uhvate (Safari, odbijen consent, više uređaja). Šalje se samo ako je `ad_user_data = granted`.
 
 ### 5.2 Spremanje GCLID-a i UTM-a uz upit
 Svrha: u emailu s upitom vidjeti **je li upit došao iz oglasa i iz koje kampanje** → kasnije uvesti „Rezervacija“ kao offline konverziju (Google tada optimizira na **rezervacije**, ne samo na upite).
