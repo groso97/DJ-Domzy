@@ -33,9 +33,54 @@
 
 ## STATUS (ažurirano 15.12.2026.)
 
-> **Sažetak:** GTM container `GTM-MSZV8M3N` je **objavljen 8.12.2026. u 11:14 kao Verzija 2 „Ads konverzije v1"** (11 oznaka, 4 okidača, 12 varijabli); QA u Pregledaj prošao. **15.12.2026.:** `generate_lead` potvrđen u GA4 (stvarno vrijeme) i na Android mobitelu; poboljšane konverzije u Adsu postavljene na metodu Google upravitelj oznaka. Slijedi: GA4 zvjezdica za `generate_lead` (kad se pojavi u Nedavnim događajima) → nakon 24–48 h status konverzija → (E) tekstovi/pravno → (F) kampanje. Detalji u blokovima C i D ispod.
+> **Sažetak:** GTM container `GTM-MSZV8M3N` je **objavljen 8.12.2026. u 11:14 kao Verzija 2 „Ads konverzije v1"** (11 oznaka, 4 okidača, 12 varijabli); QA u Pregledaj prošao. **15.12.2026.:** `generate_lead` potvrđen u GA4 (stvarno vrijeme) i na Android mobitelu; poboljšane konverzije u Adsu postavljene na metodu Google upravitelj oznaka. Isti dan: klijentu poslan **upitnik (PDF)** za poslovne odluke; pripremljen paket kampanja [`GOOGLE_ADS_KAMPANJE.md`](GOOGLE_ADS_KAMPANJE.md); gclid vezan uz privolu za oglašavanje i pravne stranice usklađene (objavljeno, testirano na produkciji); landing stranice tehnički ispravne, Provjera ispravka indeksiranja u tijeku. **Čeka se odgovor klijenta** – sve ostalo bez njega je gotovo. Slijedi: GA4 zvjezdica za `generate_lead` → status konverzija u Adsu → (po odgovoru klijenta) upis u kod i paket → (F) unos kampanja 01 + 05 i pokretanje. Sve otvorene stavke: **lista PREOSTALO** ispod.
 
 Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build uspješan). Ostalo je konfiguriranje Googleovih alata i kampanja – to se ne radi u kodu.
+
+### 📋 PREOSTALO – detaljna lista (ažurirano 15.12.2026.)
+
+> Sve što se moglo napraviti bez klijenta je gotovo. Nakon odgovora klijenta do pokretanja oglasa treba **~2–2,5 h rada**. Blokovi A–G ispod su povijest i detalji; **ova lista je mjerodavna**.
+
+**1. Čeka na vrijeme (radimo mi, ~15 min ukupno)**
+- [ ] **16.12.** GA4 → Administracija → Prikaz podataka → **Događaji → kartica Nedavni događaji** → zvjezdica uz `generate_lead` (2 min). Ne koristiti „Izrada događaja“ (stvara duplikat). U Adsu GA4 ključni događaj **ne uvoziti** kao primarnu konverziju
+- [ ] **16.–17.12.** Ads → Ciljevi → Konverzije → Sažetak: sve 4 konverzije u statusu **„Bilježi konverzije“** (5 min). Ako je nakon 48 h i dalje *Neprovjereno*: poslati test upit (s „Prihvati sve“) i u Network filtrirati `18597631766`
+- [ ] **~20.12.** Ads → Ciljevi → Postavke konverzija → **Poboljšane konverzije → Dijagnostika**: bez grešaka (5 min)
+- [ ] **~29.12.** Search Console → Indeksiranje → Stranice: Provjera ispravka „Prošlo“ i **8 indeksiranih stranica**; za neindeksirane → Pregled URL-a → Zatraži indeksiranje (5 min)
+- [ ] Opcionalno (10 min): QA za „Odbij“ i neuspjelu formu – kod greške `generate_lead` se ne smije pojaviti u dataLayeru; kod „Odbij“ zahtjevi nose `gcs=G100` i nema kolačića `_ga` / `_gcl_*`
+
+**2. Čeka na klijenta (upitnik PDF poslan 15.12.2026.)**
+- [ ] Zaprimiti odgovore na upitnik (11 sekcija)
+- [ ] **Mi, ~30 min, prema odgovorima** (zatim commit, push i provjera na produkciji):
+  - `config/landing-pages.ts` – FAQ „Nastupate li i izvan Zagreba?“ i putni troškovi (upitnik 1.1–1.3), maknuti `TODO(vlasnik)`
+  - `app/privatnost/page.tsx` – OIB (10.3) i kontakt za privatnost (10.4), maknuti `TODO(vlasnik)` za OIB
+  - [`GOOGLE_ADS_KAMPANJE.md`](GOOGLE_ADS_KAMPANJE.md) – budžeti (6.1), završni datum kampanje 01 (3.1), uključiti ili izbaciti sve ⚠️ KLIJENT naslove/opise (3.2–3.4, tablica 7), callouti, lokacija i radijus (1.1–1.2), sati za poziv (8.1), negativne riječi za dječje rođendane (4.2), cijena u oglasu i price asset (2.2–2.3)
+  - Ads → vrijednosti konverzija (sada 50 / 30 / 30 / 10 €) prilagoditi prema prosječnoj vrijednosti angažmana i stopi rezervacija (5.1–5.2)
+- [ ] **Klijent:** logo i fotografije za image assets + dopuštenje za korištenje (9.1)
+- [ ] **Klijent:** Google Business Profil – naziv „Dj domza“ → „DJ Domza“, radno vrijeme 0–24 → stvarni sati dostupnosti, 5–10 fotografija, zamoliti klijente za Google recenzije; po želji UTM na linku i nas dodati kao Upravitelja (detalji u bloku B)
+- [ ] **Pravnik:** pregled `/kolacici` i `/privatnost` – osnova prijenosa u SAD po pružatelju (Vercel, Resend, Google), rok čuvanja upita; nakon pregleda maknuti `TODO(vlasnik)` komentare
+
+**3. Pokretanje (mi u Google Adsu, ~1,5–2 h – sve iz [`GOOGLE_ADS_KAMPANJE.md`](GOOGLE_ADS_KAMPANJE.md))**
+- [ ] Alati → Zajednička biblioteka → **Popisi negativnih ključnih riječi** → „Opće negativne“ (49 riječi) → primijeniti na sve kampanje (10 min)
+- [ ] **Kampanja 01 – Domjenci** (40–60 min): Search, bez Search Partners i Displaya, lokacija + opcija *Prisutnost*, jezici hr + en, Maksimiziraj klikove s maks. CPC 1,20 €, budžet i završni datum iz upitnika, negativne riječi kampanje, 2 ad grupe (Božićni domjenak; Poslovni / firma / team building) s ključnim riječima i RSA oglasom, Final URL `/dj-za-domjenak`
+- [ ] **Kampanja 05 – Brand** (10 min): `[dj domza]` i varijante, 1–2 €/dan, maks. CPC 0,50 €, Final URL `/`
+- [ ] **Assets na razini računa** (20–30 min): 6 sitelinkova, callouti, structured snippet „Usluge“, poziv s rasporedom (sati iz 8.1), slike, naziv i logo. Lokacija je već povezana (Business Profil)
+- [ ] U postavkama kampanja **isključiti automatski generirane elemente / AI Max** (da Google ne piše vlastite tvrdnje)
+- [ ] **QA prije pokretanja** (15 min): kontrolna lista na kraju `GOOGLE_ADS_KAMPANJE.md` + sekcija 11 – konverzije „Bilježi“, svi Final URL-ovi 200 bez `www`, Alati → Pregled i dijagnostika oglasa za „dj za domjenak“ u Zagrebu
+- [ ] **Pokretanje 🚀** i obavijest klijentu
+- [ ] Sljedeći dan: svi oglasi i assets **Odobreno**; odbijene ispraviti prema razlogu
+
+**4. Nakon pokretanja**
+- [ ] **Dani 1–7**, svaki dan 10–15 min: Ključne riječi → **Pojmovi za pretraživanje** → nebitne upite u negativne; provjera potrošnje, CPC-a i konverzija
+- [ ] **Tjedan 2** (najkasnije početkom siječnja): **kampanja 02 – Vjenčanja** (30–45 min); po završnom datumu kampanje 01 budžet prebaciti na 02
+- [ ] **Svaki tjedan** ~30 min: optimizacija prema sekciji 12; budžet i strategiju ne mijenjati više od ±20 % tjedno
+- [ ] **2–3 tjedna nakon pokretanja:** Ads → Upravitelj podataka – raste li stopa pristanka (upozorenje „0 %“, blok B); prvi pregled CPA po kampanji
+- [ ] **Proljeće** (ako je ukupni budžet ≥ 15 €/dan): kampanje **03 – Rođendani** i **04 – Djevojačke i momačke**
+
+**5. Kasnije (mjesec 2+)**
+- [ ] Offline import „Rezervacija“ (Google Sheets + gclid iz emaila upita)
+- [ ] **Maksimiziraj konverzije** kad kampanja ima 15+ konverzija u 30 dana; zatim Target CPA (sekcija 8.9)
+- [ ] Remarketing (kad lista ima 100+ korisnika), A/B test landing stranica
+- [ ] Sitno, po želji: obrisati neiskorištene GTM spremnike `GTM-KC32ZPPP` i `GTM-MJVR585G`; test na iOS Safariju; rotirati Resend ključ
 
 ### ✅ Napravljeno
 
@@ -71,7 +116,7 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 - [x] Ručno zatraženo indeksiranje 4 landing stranica
 - [x] **Vercel domene popravljene:** glavna adresa je `https://djdomza-eventi.hr` (200); `www` i `http` preusmjeravaju 308 na nju; `gclid` ostaje očuvan kroz preusmjeravanje (provjereno iz terminala). Prije toga je bilo obrnuto (apex je preusmjeravao na `www`, a canonical/sitemap su pokazivali na apex)
 
-### ⏳ Ostalo za napraviti (po redu)
+### ⏳ Blokovi A–G (povijest i detalji; otvorene stavke su skupljene u listi PREOSTALO gore)
 
 **A. Preostalo iz provjera (gotovo 7.12.2026.)**
 - [x] GA4 → Administracija → Prikupljanje i izmjena podataka → **Zadržavanje podataka: 14 mjeseci** (postavljeno)
@@ -80,9 +125,13 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 **B. Povezivanja i Business Profile (korak 1.5 – oko 30 min)**
 - [x] GA4 → Administracija → Povezivanje proizvoda → **Veze s Google Adsom** (personalizirano oglašavanje uključeno) – gotovo 7.12.2026.
 - [x] GA4 → Povezivanje proizvoda → **Veze sa Search Consoleom** (svojstvo `https://djdomza-eventi.hr/`, tok Dj Domza web) – gotovo 7.12.2026.
-- [ ] Ads → Alati → Povezani računi → **Search Console** (nije kritično za prve kampanje)
-- [ ] Google Business Profile: napraviti/verificirati (kategorija DJ, service area Zagreb) i povezati s Adsom (Location asset) – može se odgoditi, ne blokira konverzije
-- [ ] Za 1–2 tjedna: u Search Consoleu provjeriti jesu li se 4 landing stranice indeksirale
+- [x] Ads → Alati → **Upravitelj podataka** → Poveži proizvod → **Search Console**: povezano 15.12.2026. (`https://djdomza-eventi.hr/`)
+- [x] Google Business Profile: **već postoji i povezan je s Adsom** (račun klijenta `djdomza@gmail.com`, 1 lokacija, status Povezano, „Upotrebljava se u elementu za lokacije“) – Location asset ne treba raditi posebno
+- [x] **Javna provjera profila 15.12.2026.:** profil je javno vidljiv i najvjerojatnije verificiran (nema „Zatražite ovu tvrtku“, Ads ga koristi za lokacije); kategorija **DJ**, područje usluge oko Zagreba (bez javne adrese), telefon 099 424 2425, web-lokacija postoji, **5,0 iz 5 Google recenzija**
+- [ ] Preporuke klijentu (nije hitno): naziv „Dj domza“ → **„DJ Domza“**; radno vrijeme 0–24 → stvarni sati dostupnosti (isti kao za call asset, upitnik 8.1); dodati 5–10 fotografija; zamoliti klijente za Google recenzije; po želji UTM na linku (`?utm_source=google&utm_medium=organic&utm_campaign=gbp`); po želji dodati nas kao **Upravitelja** profila (Postavke profila → Osobe i pristup) radi uvida u status i statistiku
+- ℹ️ **Upozorenje „Hitno“ u Ads/GTM dijagnostici (15.12.):** „U nekim regijama otkrivena je stopa pristanka od 0%“. Nije tehnička greška – consent radi (default `denied`, „Prihvati sve“ šalje `granted`, `gcs=G111` potvrđen); uzrok je malo prometa, botovi i posjetitelji bez odluke. **Odluka: ne mijenjati** (bez `granted` po zadanom izvan EGP-a – publika iz BiH/Srbije, pravni rizik; bez „dark pattern“ bannera). Ponovno pogledati 2–3 tjedna nakon pokretanja kampanja
+- [x] **Indeksiranje provjereno 15.12.2026.:** indeksirane 4 stranice (početna, privatnost, kolačići, uvjeti); 4 landing stranice bile su pod „Pogreška preusmjeravanja“ – sve indeksirane 1.12., tj. **prije** popravka domene (stari krug apex → `www` → canonical na apex). Danas sve 4 vraćaju 200, `www`/`http` preusmjeravaju u 1 koraku, canonical pokazuje na sebe, `index, follow`. Zatraženo indeksiranje za sve 4, pokrenuta **Provjera ispravka** (u tijeku); `/dj-za-domjenak` već „URL je na Googleu“. Ostali razlozi su normalni (`www`/`http` varijante s kanonskom oznakom, 1 preusmjeravanje, 1 „Pretraženo – nije indeksirano“)
+- [ ] Do ~29.12.2026.: Indeksiranje → Stranice – provjeriti da je Provjera ispravka prošla i da je indeksirano 8 stranica (sitemap)
 
 **C. Konverzije u Google Adsu (sekcija 4.4) – GOTOVO 7.12.2026.**
 - [x] 4 konverzije napravljene (čarobnjak: izvor *Konverzije na web-lokaciji*, način *Google upravitelj oznaka*; kategorije *Slanje obrasca za potencijalnog klijenta* i *Kontakt*): Upit – kontakt forma (50 €), Klik na telefon (30 €), Klik na WhatsApp (30 €), Klik na Email (10 €); Count: One; click-through 90 dana; view 1 dan; Data-driven
@@ -90,7 +139,7 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 - [x] Klik na Email postavljen kao **sekundarna** radnja (nije u optimizaciji licitiranja)
 - [x] Conversion ID je **`AW-18597631766`**; Labele nije trebalo prepisivati – tagovi su uvezeni u GTM izravno iz Adsa (vidi D)
 - [x] Čarobnjak završen s uključenim "Uključi poboljšane konverzije" (račun-razina)
-- [ ] Provjeriti: Goals → Settings → Enhanced conversions: ON i metoda **Google Tag Manager** (+ Enhanced conversions for leads)
+- [x] Goals → Settings → Enhanced conversions: ON i metoda **Google upravitelj oznaka** (postavljeno 15.12.2026.; „Poboljšane konverzije za potencijalne klijente“ ostaju „Upravljano pomoću Google oznake“ – tiče se kasnijeg offline uvoza)
 - Status konverzija je sada *Čekanje na konverzije* / *Zahtijeva pozornost* – to je normalno dok se GTM container ne objavi. Nakon Publisha, do 24–48 h prelazi u *Bilježi konverzije*.
 
 **D. GTM konfiguracija (sekcija 4.3) – GOTOVO I OBJAVLJENO 8.12.2026. (Verzija 2 „Ads konverzije v1")**
@@ -113,7 +162,7 @@ Napravljeno u radnom prostoru i objavljeno:
 - [x] **QA u Pregledaj (8.12.2026.):** aktivirano svih 11 tagova po 1 put; `generate_lead` nosi `event_type`, `value=50` i `User-Provided Data` (email, telefon, način MANUAL). **Nije testirano:** consent denied, neuspjela forma, GA4 DebugView, mobitel
 - [x] **Submit → Publish** napravljen: Verzija 2 „Ads konverzije v1", 8.12.2026. 11:14
 
-**ZA SUTRA – ostalo, redom:**
+**Praćenje i QA nakon objave GTM-a (8.–15.12.2026.):**
 - [ ] GA4 → Administracija → Događaji: `generate_lead` označiti kao **Ključni događaj** (zvjezdica na kartici *Nedavni događaji*); u Adsu ostaju primarne samo izravne Ads konverzije (ne uvoziti GA4 key evente kao primarne – dupliranje). **15.12.:** događaj je u izvješću U stvarnom vremenu (broj 3), ali se još ne pojavljuje na popisu događaja (odgoda do 24 h) – zvjezdicu kliknuti kasnije. Gumba "Novi ključni događaj" u ovoj verziji GA4 nema; "Izrada događaja" ne koristiti (stvara duplikat)
 - [x] Ads → Goals → Settings → Enhanced conversions: ON, metoda **Google upravitelj oznaka** (postavljeno 15.12.2026.)
 - [x] Test na mobitelu: **Android Chrome prošao 15.12.2026.** (baner, sticky traka, poziv, WhatsApp, forma, email s izvorom upita i gclid-om, `generate_lead` u GA4). iOS Safari nije testiran (nema uređaja) – po želji kasnije
@@ -129,9 +178,9 @@ Napravljeno u radnom prostoru i objavljeno:
 
 **E. Pravno i tekstovi (prije ili uz pokretanje)**
 - [ ] Pročitati i potvrditi tekstove landing stranica; `TODO(vlasnik)` u `config/landing-pages.ts` (odgovor o nastupima izvan Zagreba i putnim troškovima)
-- [ ] Pravni pregled `/kolacici` i `/privatnost` (uklonjeni `TODO(vlasnik)` komentari nakon pregleda). **15.12.2026. usklađeno sa stvarnim stanjem (lokalno, nije objavljeno):** Vercel Analytics/Speed Insights opisani kao „bez kolačića“; izvor upita premješten pod oglašavanje; signali bez kolačića kod odbijanja; pravna osnova za upite = predugovorne radnje (ne privola); GA4 zadržavanje 14 mj.; međunarodni prijenos uključuje Vercel i Resend; poboljšane konverzije premještene u 1.3; ispravljen „Međunarodni“. Ostaje za pravnika: osnova prijenosa po pružatelju, rok čuvanja upita, OIB (upitnik 10.3)
-- [x] Odluka: gclid se **veže uz privolu za oglašavanje** (15.12.2026., lokalno, nije objavljeno): parametri se čitaju u memoriju, u `sessionStorage` spremaju tek uz `ad_storage = granted`, brišu se kod povlačenja privole; bez privole forma šalje UTM i ulaznu stranicu bez gclida, a email piše „Google Ads (bez privole za oglašavanje – gclid nije spremljen)“. Simulacija 4 scenarija prolazi, tsc/lint/build prolaze
-- [ ] Odluka: `aggregateRating` u JSON-LD (nije dodan bez potvrde)
+- [ ] Pravni pregled `/kolacici` i `/privatnost` (uklonjeni `TODO(vlasnik)` komentari nakon pregleda). **15.12.2026. usklađeno sa stvarnim stanjem (objavljeno 15.12.2026., commit 8174ae8, provjereno na produkciji):** Vercel Analytics/Speed Insights opisani kao „bez kolačića“; izvor upita premješten pod oglašavanje; signali bez kolačića kod odbijanja; pravna osnova za upite = predugovorne radnje (ne privola); GA4 zadržavanje 14 mj.; međunarodni prijenos uključuje Vercel i Resend; poboljšane konverzije premještene u 1.3; ispravljen „Međunarodni“. Ostaje za pravnika: osnova prijenosa po pružatelju, rok čuvanja upita, OIB (upitnik 10.3)
+- [x] Odluka: gclid se **veže uz privolu za oglašavanje** (15.12.2026., objavljeno u commitu 8174ae8): parametri se čitaju u memoriju, u `sessionStorage` spremaju tek uz `ad_storage = granted`, brišu se kod povlačenja privole; bez privole forma šalje UTM i ulaznu stranicu bez gclida, a email piše „Google Ads (bez privole za oglašavanje – gclid nije spremljen)“. Simulacija 4 scenarija prolazi, tsc/lint/build prolaze; test na produkciji (Odbij → email bez gclida, Prihvati sve → gclid u emailu) prošao
+- [x] Odluka: `aggregateRating` u JSON-LD – **ne dodavati** (15.12.2026.): Google od 2019. ne prikazuje zvjezdice za recenzije koje tvrtka objavljuje o sebi na vlastitoj stranici (LocalBusiness); ocjena 5,0 već se prikazuje u Google Business Profilu
 
 **F. Kampanje (sekcija 8 – oko 3–4 h)**
 - [x] **Paket za unos pripremljen 15.12.2026.:** [`GOOGLE_ADS_KAMPANJE.md`](GOOGLE_ADS_KAMPANJE.md) – negativna lista, kampanje 01/05/02/03/04, ključne riječi, RSA naslovi i opisi provjereni na limite, assets. Elementi označeni KLIJENT čekaju odgovore iz upitnika poslanog klijentu (PDF, 15.12.)

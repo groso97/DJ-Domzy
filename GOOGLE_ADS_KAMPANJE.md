@@ -522,7 +522,7 @@ rodjendan
 | Naziv tvrtke | DJ Domza |
 | Logo | ⚠️ **KLIJENT** (9.1); traži Googleovu provjeru oglašivača (podaci iz 10.1–10.3) |
 | Slike | Iz `public/gallery/`: `dj-domza-nastup.jpg`, `dj-domza-pult.jpg`, `dj-domza-pioneer.jpg`, `dj-domza-mikrofon.jpg`, `dj-domza-adventski-event.jpg` (adventska – posebno za kampanju 01). Formati 1:1 i 1,91:1; Ads ih sam izreže. ⚠️ **KLIJENT** za dopuštenje i dodatne fotke (9.1) |
-| Lokacija | Kad bude Google Business Profil (9.2) |
+| Lokacija | Već povezano (Google Business Profile klijenta, 1 lokacija) – ništa ne treba raditi; samo provjeriti da je profil verificiran i točan |
 | Cijena (price asset) | Samo ako klijent želi cijene u oglasu (2.2, 2.3) |
 
 ## Prije pokretanja – brza provjera
