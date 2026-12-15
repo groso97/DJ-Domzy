@@ -126,7 +126,7 @@ export function Header() {
       <div className="relative h-full w-full flex flex-col z-[101]">
         {/* Header with Logo and Close Button - same position as main header */}
         <div className="content-width flex h-20 items-center justify-between">
-          <Logo />
+          <Logo onClick={() => setIsOpen(false)} />
           {/* Close Button (X) */}
           <button
             onClick={() => setIsOpen(false)}

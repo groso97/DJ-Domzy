@@ -1,15 +1,15 @@
 "use client";
 
 import React from "react";
-import { 
-  Music2, 
-  Volume2, 
-  Headphones, 
-  Calendar, 
-  Users, 
-  Sliders, 
+import {
+  Music2,
+  Volume2,
+  Headphones,
+  Calendar,
+  Users,
+  Sliders,
   Shield,
-  type LucideIcon 
+  type LucideIcon,
 } from "lucide-react";
 
 interface Feature {
@@ -27,33 +27,45 @@ const features: Feature[] = [
   { icon: Shield, text: "Regulirana autorska prava (ZAMP)" },
 ];
 
-export function FeaturesCarousel() {
-  // Duplicate features for seamless infinite scroll
-  const duplicatedFeatures = [...features, ...features];
-
+/** One copy of the pills. `pr-*` equals `gap-*`, so two copies laid side by side repeat exactly. */
+function FeatureGroup({ hidden = false }: { hidden?: boolean }) {
   return (
-    <section className="pt-4 md:pt-6 pb-16 md:pb-20 relative overflow-hidden bg-section-solid w-full">
-      <div className="relative overflow-hidden w-full">
-        <div className="flex items-center gap-4 md:gap-6 animate-features-scroll w-full">
-          {duplicatedFeatures.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <div
-                key={index}
-                className="flex-shrink-0 rounded-full border-2 border-[#2563EB] bg-[#0C0F15]/80 px-4 md:px-6 py-3 md:py-4 flex items-center gap-3 md:gap-4 feature-neon-glow"
-              >
-                <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-linear-to-br from-primary to-accent flex items-center justify-center text-white">
-                  <Icon className="w-4 h-4 md:w-5 md:h-5" />
-                </div>
-                <span className="text-sm md:text-base font-medium text-foreground whitespace-nowrap">
-                  {feature.text}
-                </span>
-              </div>
-            );
-          })}
+    <ul
+      aria-hidden={hidden || undefined}
+      className={`flex shrink-0 items-center gap-3 pr-3 md:gap-4 md:pr-4 ${hidden ? "motion-reduce:hidden" : ""}`}
+    >
+      {features.map((feature) => {
+        const Icon = feature.icon;
+        return (
+          <li
+            key={feature.text}
+            className="flex shrink-0 items-center gap-2.5 rounded-full border bg-white/[0.03] px-4 py-2.5 md:px-5 md:py-3"
+          >
+            <Icon className="h-4 w-4 shrink-0 text-blue-400 md:h-5 md:w-5" aria-hidden />
+            <span className="whitespace-nowrap text-sm font-medium text-gray-300 md:text-base">
+              {feature.text}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * Infinite marquee of what a booking includes. Edges fade out, it pauses on hover, and with
+ * "reduce motion" it stops and wraps into rows instead of scrolling.
+ */
+export function FeaturesCarousel() {
+  return (
+    <section className="relative w-full overflow-hidden bg-section-solid py-10 md:py-13">
+      {/* Edges fade out (mask); no fade when the strip stands still for "reduce motion". */}
+      <div className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-visible motion-reduce:[mask-image:none]">
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center motion-reduce:[&>ul]:flex-wrap motion-reduce:[&>ul]:justify-center motion-reduce:[&>ul]:pr-0">
+          <FeatureGroup />
+          <FeatureGroup hidden />
         </div>
       </div>
     </section>
   );
 }
-

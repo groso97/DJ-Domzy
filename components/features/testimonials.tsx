@@ -12,11 +12,25 @@ export function Testimonials() {
   const [sectionRef, isSectionVisible] = useIntersectionObserver<HTMLElement>({ threshold: 0.2, triggerOnce: true });
   const autoSlideRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
-  // Auto-slide only - no user control
+  // Cards visible at once: 1 on mobile, 2 from md (768px) up.
+  const [perView, setPerView] = useState(1);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setPerView(mq.matches ? 2 : 1);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Last start position that still shows `perView` whole cards (no half card, no empty slot).
+  const maxIndex = Math.max(0, testimonials.length - perView);
+  const activeIndex = Math.min(currentIndex, maxIndex);
+
+  // Auto-slide only - no user control. After the last full pair it starts again from the beginning.
   useEffect(() => {
     if (isSectionVisible) {
       autoSlideRef.current = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+        setCurrentIndex((prev) => (Math.min(prev, maxIndex) >= maxIndex ? 0 : prev + 1));
       }, 9000);
     }
 
@@ -25,7 +39,7 @@ export function Testimonials() {
         clearInterval(autoSlideRef.current);
       }
     };
-  }, [isSectionVisible]);
+  }, [isSectionVisible, maxIndex]);
 
   return (
     <section ref={sectionRef} className="py-24 md:py-32 relative overflow-hidden">
@@ -39,16 +53,15 @@ export function Testimonials() {
 
         {/* Carousel - auto only, no arrows. On mobile: 1 card full width; on desktop: 2 cards */}
         <div className="relative mt-12 overflow-hidden">
-          <div 
-            className="flex w-[200%] md:w-full gap-0 md:gap-6 transition-transform duration-500 ease-in-out"
-            style={{
-              transform: `translateX(-${currentIndex * (100 / 2)}%)`,
-            }}
+          {/* One step = one card + the gap (1.5rem from md). % in translate is the track width = the visible area. */}
+          <div
+            className="flex w-full gap-0 md:gap-6 transition-transform duration-500 ease-in-out [transform:translateX(calc(var(--slide)*-100%))] md:[transform:translateX(calc(var(--slide)*(-50%-0.75rem)))]"
+            style={{ "--slide": activeIndex } as React.CSSProperties}
           >
             {testimonials.map((testimonial, index) => (
               <Card
                 key={testimonial.id}
-                className={`relative shrink-0 flex-[0_0_50%] md:flex-[0_0_calc(50%-0.75rem)] md:w-auto ${
+                className={`relative shrink-0 basis-full md:basis-[calc(50%-0.75rem)] ${
                   isSectionVisible ? 'animate-carousel-slide' : 'opacity-0'
                 }`}
                 style={{ 

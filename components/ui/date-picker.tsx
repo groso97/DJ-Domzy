@@ -214,7 +214,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                 type="button"
                 disabled={isBeforeMin(today.year, today.month, today.day)}
                 onClick={() => choose(today.year, today.month, today.day)}
-                className="rounded-md px-2 py-1 font-medium text-primary transition-colors hover:text-primary/80 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md px-2 py-1 font-medium text-[#2563EB] transition-colors duration-300 hover:text-blue-400 focus-visible:text-blue-400 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Danas
               </button>

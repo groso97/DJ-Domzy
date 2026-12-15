@@ -34,6 +34,16 @@ const contactSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
+/** All fields empty (the event type keeps the landing page default). */
+const emptyForm = (eventType: string): ContactFormData => ({
+  name: "",
+  email: "",
+  phone: "",
+  eventType,
+  eventDate: "",
+  message: "",
+});
+
 const eventTypes = [
   { value: "vjencanje", label: "Vjenčanje" },
   { value: "rodendan", label: "Rođendan" },
@@ -69,10 +79,7 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      eventType: defaultEventType,
-      eventDate: "",
-    },
+    defaultValues: emptyForm(defaultEventType),
   });
 
   const onSubmit = async (data: ContactFormData) => {
@@ -111,7 +118,8 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
         toast.success("Poruka uspješno poslana!", {
           description: "Javit ću vam se u najkraćem mogućem roku.",
         });
-        reset({ eventType: defaultEventType, eventDate: "" });
+        // Every field must be listed: a partial reset() leaves the other inputs filled in.
+        reset(emptyForm(defaultEventType));
       } else {
         toast.error("Greška pri slanju", {
           description: result.error || "Pokušajte ponovo kasnije.",
@@ -341,7 +349,7 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
                 Slanjem obrasca pristajete na našu{" "}
                 <Link
                   href="/privatnost"
-                  className="text-primary underline underline-offset-2 hover:text-primary/90 transition-colors"
+                  className="text-[#2563EB] underline underline-offset-2 transition-colors duration-300 hover:text-blue-400 focus-visible:text-blue-400"
                 >
                   politiku privatnosti
                 </Link>

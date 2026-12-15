@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Calendar, Check, ChevronDown, Phone, Quote, Star } from "lucide-react";
+import { Calendar, Check, Phone, Plus, Quote, Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -13,7 +13,7 @@ const phoneHref = `tel:${siteConfig.contact.phone.replace(/\s/g, "")}`;
 const stats = [
   { value: "50+", label: "Evenata" },
   { value: "8+", label: "Godina iskustva" },
-  { value: "5★", label: "Recenzije" },
+  { value: "5.0", label: "Recenzije" },
 ];
 
 /**
@@ -121,21 +121,20 @@ export function ServiceLanding({ data }: { data: LandingPageData }) {
               centered={false}
               className="mb-10 md:mb-14"
             />
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {data.benefits.map((benefit) => (
-                <li
-                  key={benefit}
-                  className="flex items-start gap-4 rounded-xl border border-primary/30 bg-[#0C0F15]/80 p-5"
-                >
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                    <Check className="h-4 w-4" aria-hidden />
-                  </span>
-                  <span className="text-base md:text-lg text-foreground leading-snug">
-                    {benefit}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {/* One panel with a compact checklist instead of a separate box per item */}
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0C0F15]/80">
+              <div className="h-0.5 w-full bg-linear-to-r from-transparent via-[#2563EB]/60 to-transparent" aria-hidden />
+              <ul className="grid gap-x-10 gap-y-5 p-6 sm:grid-cols-2 md:p-8 lg:grid-cols-3">
+                {data.benefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/20 text-blue-400">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+                    </span>
+                    <span className="text-base leading-snug text-gray-200">{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       </div>
@@ -231,55 +230,93 @@ export function ServiceLanding({ data }: { data: LandingPageData }) {
               centered={false}
               className="mb-10 md:mb-14"
             />
-            <ol className="grid gap-6 md:grid-cols-3">
-              {data.steps.map((step, index) => (
-                <li key={step.title}>
-                  <Card className="h-full">
-                    <CardContent className="p-6 md:p-8">
-                      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-primary to-accent text-lg font-bold text-white">
-                        {index + 1}
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-bold mb-3">{step.title}</h3>
-                      <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-                        {step.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </li>
-              ))}
+            {/* Process timeline: numbered steps joined by a line – vertical on mobile, horizontal from md up */}
+            <ol className="grid gap-8 md:grid-cols-3 md:gap-10">
+              {data.steps.map((step, index) => {
+                const isLast = index === data.steps.length - 1;
+                return (
+                  <li key={step.title} className="relative flex gap-4 md:block">
+                    {!isLast && (
+                      <span
+                        aria-hidden
+                        className="absolute left-5 top-12 -bottom-6 w-px bg-linear-to-b from-[#2563EB]/50 to-white/10 md:left-14 md:-right-6 md:top-5 md:bottom-auto md:h-px md:w-auto md:bg-linear-to-r"
+                      />
+                    )}
+                    <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2563EB]/60! bg-[#0C0F15] text-sm font-semibold text-blue-300 shadow-[0_0_18px_rgba(37,99,235,0.35)]">
+                      {index + 1}
+                    </span>
+                    <div className="pt-1.5 md:pt-0">
+                      <h3 className="text-lg font-semibold text-white md:mt-5">{step.title}</h3>
+                      <p className="mt-1.5 text-base leading-relaxed text-gray-400">{step.description}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </section>
       </div>
 
-      {/* FAQ */}
+      {/* FAQ – two columns: heading + help card on the left, divided accordion on the right */}
       <div className="bg-section-solid">
         <section className="py-20 md:py-28">
-          <div className="content-width">
-            <SectionHeading
-              badge="FAQ"
-              title="Česta pitanja"
-              centered={false}
-              className="mb-10 md:mb-14"
-            />
-            <div className="space-y-3 max-w-3xl">
-              {data.faq.map((item) => (
-                <details
-                  key={item.question}
-                  className="group rounded-xl border border-primary/30 bg-[#0C0F15]/80 px-5 py-4 open:border-primary/60"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base md:text-lg font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-                    {item.question}
-                    <ChevronDown
-                      className="h-5 w-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
-                      aria-hidden
-                    />
-                  </summary>
-                  <p className="mt-3 text-muted-foreground text-base md:text-lg leading-relaxed">
-                    {item.answer}
-                  </p>
-                </details>
-              ))}
+          <div className="content-width grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <SectionHeading
+                badge="FAQ"
+                title="Česta pitanja"
+                subtitle="Odgovori na pitanja koja najčešće dobivam prije rezervacije."
+                centered={false}
+                className="mb-8"
+              />
+              <div className="hidden rounded-2xl border border-white/10 bg-[#0C0F15]/80 p-6 lg:block">
+                <p className="text-lg font-semibold text-white">Niste pronašli odgovor?</p>
+                <p className="mt-2 text-base leading-relaxed text-gray-400">
+                  Javite se – odgovaram unutar 24 sata.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <HashLink
+                    href="/#kontakt"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                  >
+                    <Send className="h-4 w-4" aria-hidden />
+                    Pošaljite upit
+                  </HashLink>
+                  <a
+                    href={phoneHref}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/20! px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-blue-400! hover:text-blue-300"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden />
+                    Nazovite
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <div className="divide-y overflow-hidden rounded-2xl border bg-[#0C0F15]/80">
+                {data.faq.map((item) => (
+                  <details
+                    key={item.question}
+                    // Same name = exclusive accordion: the browser closes the open item when another opens.
+                    name={`faq-${data.slug}`}
+                    className="faq-item group"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 text-left text-base font-semibold text-white transition-colors hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB] group-open:text-blue-300 md:px-6 md:text-lg [&::-webkit-details-marker]:hidden">
+                      {item.question}
+                      <span
+                        aria-hidden
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#2563EB]/40! bg-[#2563EB]/10 text-blue-400 transition-transform duration-300 group-open:rotate-45"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </span>
+                    </summary>
+                    <p className="max-w-prose px-5 pb-6 text-base leading-relaxed text-gray-400 md:px-6">
+                      {item.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
