@@ -80,6 +80,7 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 - [ ] Offline import „Rezervacija“ (Google Sheets + gclid iz emaila upita)
 - [ ] **Maksimiziraj konverzije** kad kampanja ima 15+ konverzija u 30 dana; zatim Target CPA (sekcija 8.9)
 - [ ] Remarketing (kad lista ima 100+ korisnika), A/B test landing stranica
+- [ ] **2–4 tjedna nakon pokretanja kampanja:** u Vercel → Logs potražiti `[contact] spam odbačen` (razlozi `honeypot` / `too_fast`); ako spam i dalje stiže na email → Cloudflare Turnstile / Vercel Firewall rate limit (vidi `SPAM_ZASTITA_PLAN.md`, sekcija 8)
 - [ ] Sitno, po želji: obrisati neiskorištene GTM spremnike `GTM-KC32ZPPP` i `GTM-MJVR585G`; test na iOS Safariju; rotirati Resend ključ
 
 ### ✅ Napravljeno
@@ -89,6 +90,7 @@ Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build us
 - [x] Privola s tri opcije (Prihvati sve / Odbij / Postavke) + Consent Mode v2 (default `denied` prije GTM-a), gumb "Postavke kolačića" u footeru
 - [x] GTM u layoutu (samo ako je postavljen `NEXT_PUBLIC_GTM_ID`), bez hard-kodiranih ID-eva
 - [x] `generate_lead` u dataLayeru samo kod uspješnog slanja forme (50 EUR, email i telefon za enhanced conversions)
+- [x] **Zaštita kontakt forme od spama (15.12.2026., lokalno testirano, čeka commit/deploy):** skriveno polje `nadimak` + provjera vremena (`MIN_FILL_MS` 3000 ms) → spam se tiho odbacuje (HTTP 200, `discarded: true`, bez emaila i bez `generate_lead`); server odbija zahtjeve bez `elapsedMs` s porukom (400); stroge granice (ime ≤100, email ≤254, telefon ≤30, `eventType` enum, datum `YYYY-MM-DD`, poznati ključevi atribucije, tijelo ≤20 KB → 413). Konstante u `lib/contact-guard.ts`
 - [x] gclid / UTM atribucija i blok "Izvor upita" u emailu (provjereno na Previewu s pravim emailom)
 - [x] Forma: poruka neobavezna, nova vrsta događaja "Djevojačka / momačka večer", trust tekst, `escapeHtml` u emailu
 - [x] 4 landing stranice (`/dj-za-vjencanje`, `/dj-za-domjenak`, `/dj-za-rodendan`, `/dj-za-djevojacku-i-momacku`) + FAQ JSON-LD, sitemap, linkovi iz kartica usluga, skrol do forme na istoj stranici

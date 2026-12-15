@@ -10,6 +10,8 @@ export interface ContactFormData {
 
 export interface ContactResponse {
   success: boolean;
+  /** True when the server silently dropped the submission as spam (no email sent, no conversion). */
+  discarded?: boolean;
   message?: string;
   error?: string;
 }

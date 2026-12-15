@@ -1,20 +1,58 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
+import { EVENT_TYPES, HONEYPOT_FIELD, MAX_BODY_BYTES, MIN_FILL_MS } from "@/lib/contact-guard";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const optionalText = (max: number) => z.string().max(max).optional();
+
+// Only the keys lib/attribution.ts sends. zod strips unknown keys by default.
+const attributionSchema = z
+  .object({
+    gclid: optionalText(500),
+    gbraid: optionalText(500),
+    wbraid: optionalText(500),
+    utm_source: optionalText(500),
+    utm_medium: optionalText(500),
+    utm_campaign: optionalText(500),
+    utm_term: optionalText(500),
+    utm_content: optionalText(500),
+    landing_page: optionalText(500),
+    captured_at: optionalText(500),
+    ad_click: optionalText(10),
+  })
+  .optional();
+
+type Attribution = z.infer<typeof attributionSchema>;
+
 const contactSchema = z.object({
-  name: z.string().min(2, "Ime mora imati najmanje 2 znaka"),
-  email: z.string().email("Unesite ispravnu email adresu"),
-  phone: z.string().optional(),
-  eventType: z.string().min(1, "Odaberite vrstu događaja"),
-  eventDate: z.string().optional(),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Ime mora imati najmanje 2 znaka")
+    .max(100, "Ime može imati najviše 100 znakova"),
+  email: z.string().trim().max(254, "Email je predugačak").email("Unesite ispravnu email adresu"),
+  phone: z.string().max(30, "Telefon je predugačak").optional(),
+  eventType: z.enum(EVENT_TYPES, { errorMap: () => ({ message: "Odaberite vrstu događaja" }) }),
+  eventDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Neispravan datum")
+    .or(z.literal(""))
+    .optional(),
   message: z.string().max(5000, "Poruka može imati najviše 5000 znakova").optional(),
-  attribution: z.record(z.string().max(500)).optional(),
+  attribution: attributionSchema,
+  [HONEYPOT_FIELD]: z.string().max(1000).optional(),
+  elapsedMs: z
+    .number({
+      required_error: "Osvježite stranicu i pokušajte ponovno.",
+      invalid_type_error: "Osvježite stranicu i pokušajte ponovno.",
+    })
+    .int()
+    .nonnegative(),
 });
 
-const eventTypeLabels: Record<string, string> = {
+const eventTypeLabels: Record<(typeof EVENT_TYPES)[number], string> = {
   vjencanje: "Vjenčanje",
   rodendan: "Rođendan",
   korporativni: "Korporativni event",
@@ -35,7 +73,7 @@ function escapeHtml(value: string) {
 }
 
 /** Human-readable "where did this enquiry come from" line (plain text, escaped by the caller). */
-function buildSourceText(attribution?: Record<string, string>) {
+function buildSourceText(attribution?: Attribution) {
   const a = attribution ?? {};
   const clickId = a.gclid
     ? `gclid: ${a.gclid}`
@@ -63,14 +101,14 @@ function buildEmailHtml(data: {
   name: string;
   email: string;
   phone?: string;
-  eventType: string;
+  eventType: (typeof EVENT_TYPES)[number];
   eventDate?: string;
   message?: string;
-  attribution?: Record<string, string>;
+  attribution?: Attribution;
 }) {
   const { name, email, phone, eventType, eventDate, message, attribution } = data;
 
-  const eventLabel = escapeHtml(eventTypeLabels[eventType] || eventType);
+  const eventLabel = escapeHtml(eventTypeLabels[eventType]);
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safePhone = phone ? escapeHtml(phone) : "";
@@ -171,8 +209,35 @@ function buildEmailHtml(data: {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ success: false, error: "Zahtjev je prevelik." }, { status: 413 });
+    }
+
+    let body: unknown;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      return NextResponse.json({ success: false, error: "Neispravan zahtjev." }, { status: 400 });
+    }
+
     const validatedData = contactSchema.parse(body);
+
+    const spamReason =
+      (validatedData[HONEYPOT_FIELD] ?? "").trim() !== ""
+        ? "honeypot"
+        : validatedData.elapsedMs < MIN_FILL_MS
+          ? "too_fast"
+          : null;
+
+    if (spamReason) {
+      // No personal data in logs – only the reason, so the spam rate can be watched in Vercel logs.
+      console.warn(`[contact] spam odbačen: ${spamReason}`);
+      return NextResponse.json(
+        { success: true, discarded: true, message: "Poruka uspješno poslana!" },
+        { status: 200 }
+      );
+    }
 
     const { name, email, phone, eventType, eventDate, message, attribution } = validatedData;
 
@@ -186,7 +251,7 @@ export async function POST(request: NextRequest) {
       attribution,
     });
 
-    const eventLabel = eventTypeLabels[eventType] || eventType;
+    const eventLabel = eventTypeLabels[eventType];
     const { error } = await resend.emails.send({
       from: "DJ Domza <noreply@djdomza-eventi.hr>",
       to: process.env.CONTACT_TO_EMAIL || "booking@djdomza-eventi.hr",

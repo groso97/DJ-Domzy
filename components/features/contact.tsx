@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -17,11 +17,16 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { siteConfig } from "@/config/constants";
 import { trackEvent, normalizePhone } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
+import { HONEYPOT_FIELD } from "@/lib/contact-guard";
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Ime mora imati najmanje 2 znaka"),
-  email: z.string().email("Unesite ispravnu email adresu"),
-  phone: z.string().optional(),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Ime mora imati najmanje 2 znaka")
+    .max(100, "Ime može imati najviše 100 znakova"),
+  email: z.string().trim().max(254, "Email je predugačak").email("Unesite ispravnu email adresu"),
+  phone: z.string().max(30, "Telefon je predugačak").optional(),
   eventType: z.string().min(1, "Odaberite vrstu događaja"),
   eventDate: z.string().optional(),
   message: z.string().max(5000, "Poruka može imati najviše 5000 znakova").optional(),
@@ -48,6 +53,14 @@ const contactCards = [
 export function Contact({ defaultEventType = "" }: { defaultEventType?: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Spam protection: when the form appeared (set in an effect – NOT during render, which also runs on the server)
+  // and the hidden honeypot field (uncontrolled, read via ref on submit).
+  const startedAt = useRef<number | null>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
   const {
     register,
     control,
@@ -69,25 +82,32 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, attribution: getAttribution() }),
+        body: JSON.stringify({
+          ...data,
+          attribution: getAttribution(),
+          [HONEYPOT_FIELD]: honeypotRef.current?.value ?? "",
+          elapsedMs: startedAt.current === null ? 0 : Date.now() - startedAt.current,
+        }),
       });
 
       const result = await response.json();
 
       if (result.success) {
-        // Conversion event – fired ONLY on a successful send.
+        // Conversion event – fired ONLY on a successful send, and never for a discarded (spam) submission.
         // user_data (email/phone) is meant for the Google Ads conversion tag (enhanced conversions)
         // only; in GTM it must NOT be forwarded to GA4 (PII is forbidden there).
-        trackEvent("generate_lead", {
-          form_name: "kontakt",
-          event_type: data.eventType,
-          value: 50,
-          currency: "EUR",
-          user_data: {
-            email: data.email.trim().toLowerCase(),
-            phone_number: normalizePhone(data.phone),
-          },
-        });
+        if (!result.discarded) {
+          trackEvent("generate_lead", {
+            form_name: "kontakt",
+            event_type: data.eventType,
+            value: 50,
+            currency: "EUR",
+            user_data: {
+              email: data.email.trim().toLowerCase(),
+              phone_number: normalizePhone(data.phone),
+            },
+          });
+        }
         toast.success("Poruka uspješno poslana!", {
           description: "Javit ću vam se u najkraćem mogućem roku.",
         });
@@ -175,6 +195,23 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
           {/* Contact Form */}
           <div className="p-6 md:p-8 rounded-2xl card-transparent relative overflow-hidden">
             <form onSubmit={handleSubmit(onSubmit)} className="relative z-10 space-y-5">
+              {/* Spam trap: invisible to people, bots fill it. Do not use display:none – some bots skip such fields. */}
+              <div
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}
+              >
+                <label htmlFor={HONEYPOT_FIELD}>Ostavite ovo polje prazno</label>
+                <input
+                  ref={honeypotRef}
+                  id={HONEYPOT_FIELD}
+                  name={HONEYPOT_FIELD}
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  defaultValue=""
+                />
+              </div>
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="name">Ime i prezime *</Label>
@@ -212,7 +249,11 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
                     type="tel"
                     placeholder="+385 99 123 4567"
                     {...register("phone")}
+                    aria-invalid={!!errors.phone}
                   />
+                  {errors.phone && (
+                    <p className="text-sm text-destructive">{errors.phone.message}</p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
