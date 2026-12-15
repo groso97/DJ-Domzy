@@ -9,8 +9,9 @@ export const metadata: Metadata = {
   description: "Politika privatnosti DJ Domza web stranice",
 };
 
-const lastUpdated = "26. studenog 2026.";
+const lastUpdated = "15. prosinca 2026.";
 
+// TODO(vlasnik): dodati OIB obrta (upitnik klijentu, pitanje 10.3).
 const companyRows = [
   { label: "Pravno ime:", value: "DJ Domza eventi, obrt za usluge, vl. Domagoj Jakopović" },
   { label: "Trgovačko ime:", value: "DJ Domza" },
@@ -64,11 +65,18 @@ export default function PrivacyPage() {
         uređaju, pregledanim stranicama i klikovima na oglase. Ako privolu odbijete, ti se kolačići ne postavljaju;
         Google u tom slučaju može zaprimiti samo osnovne signale bez kolačića i bez identifikacije osobe.
       </p>
+      <p>
+        Za točnije mjerenje oglasa (poboljšane konverzije), ako ste dali privolu za oglašavanje i pošaljete kontakt formu,
+        Googleu se može poslati kriptirani (hashirani) email i telefon iz forme. Google te podatke koristi samo za
+        povezivanje upita s oglasom na koji ste kliknuli. Bez privole za oglašavanje ti se podaci Googleu ne šalju.
+      </p>
       <h3>1.4 Izvor upita</h3>
       <p>
-        Ako na stranicu dođete klikom na naš oglas, tehničku oznaku klika (npr. gclid) i parametre kampanje (UTM)
-        privremeno pamtimo u vašem pregledniku te ih šaljemo zajedno s kontakt formom. Tako vidimo iz koje je kampanje
-        upit stigao i možemo procijeniti isplati li se oglašavanje.
+        Ako na stranicu dođete klikom na naš oglas i dali ste privolu za oglašavanje, tehničku oznaku klika (npr. gclid)
+        i parametre kampanje (UTM) privremeno pamtimo u vašem pregledniku te ih šaljemo zajedno s kontakt formom. Tako
+        vidimo iz koje je kampanje upit stigao i možemo procijeniti isplati li se oglašavanje. Bez privole za
+        oglašavanje u pregledniku ništa ne spremamo, a uz upit šaljemo samo naziv kampanje i ulaznu stranicu, bez
+        oznake klika.
       </p>
 
       <h2>2. Kako koristimo vaše podatke</h2>
@@ -83,8 +91,8 @@ export default function PrivacyPage() {
 
       <h2>3. Pravna osnova za obradu (GDPR)</h2>
       <p>Obrađujemo vaše podatke na temelju:</p>
-      <p><strong>Pristanak:</strong> kada nam izričito date pristanak (npr. slanjem kontakt forme ili odabirom kolačića za analitiku i oglašavanje u obavijesti o kolačićima). Privolu za kolačiće možete povući u bilo kojem trenutku putem poveznice „Postavke kolačića“ u podnožju stranice.</p>
-      <p><strong>Izvršenje ugovora:</strong> kada je obrada potrebna za pripremu ili izvršenje ugovora o uslugama.</p>
+      <p><strong>Privola:</strong> za kolačiće i mjerenje analitike i oglašavanja (Google Analytics, Google Ads, poboljšane konverzije, oznaka klika uz upit), kada ih odaberete u obavijesti o kolačićima. Privolu možete povući u bilo kojem trenutku putem poveznice „Postavke kolačića“ u podnožju stranice; povlačenje ne utječe na zakonitost obrade prije povlačenja.</p>
+      <p><strong>Izvršenje ugovora i predugovorne radnje:</strong> kada nam pošaljete upit (kontakt forma, email, telefon, WhatsApp) – podatke koristimo da bismo vam odgovorili, poslali ponudu te pripremili i izvršili ugovor o usluzi.</p>
       <p><strong>Legitimni interes:</strong> za poboljšanje usluga, sigurnost i zaštitu prava.</p>
       <p><strong>Zakonska obveza:</strong> kada to zahtijeva primjenjivi zakon.</p>
 
@@ -109,6 +117,10 @@ export default function PrivacyPage() {
         zadržavamo dok traje komunikacija ili rezervacija, te u razumnom roku nakon završetka
         suradnje, osim ako zakon ne zahtijeva dulje čuvanje.
       </p>
+      <p>
+        Podaci u Google Analyticsu (uz vašu privolu) čuvaju se 14 mjeseci, nakon čega se automatski brišu.
+        Kolačići Google Adsa traju 90 dana.
+      </p>
 
       <h2>7. Vaša prava prema GDPR-u</h2>
       <p>U skladu s GDPR-om imate sljedeća prava:</p>
@@ -130,20 +142,13 @@ export default function PrivacyPage() {
         podatke od neovlaštenog pristupa, gubitka, zlouporabe ili promjene.
       </p>
 
-      <h2>9. Medunarodni prijenos</h2>
+      <h2>9. Međunarodni prijenos</h2>
+      {/* TODO(vlasnik): pravnik neka potvrdi osnovu prijenosa za svakog pružatelja (Vercel, Resend, Google). */}
       <p>
-        Vaši podaci se u pravilu obrađuju unutar EU/EEA. Ako u rijetkim slučajevima koristimo
-        usluge koje uključuju prijenos izvan EU/EEA, osigurat ćemo odgovarajuće jamstvo (npr.
-        odluke Komisije o primjerenosti ili standardne ugovorne klauzule).
-      </p>
-      <p>
-        Google Ireland Limited može podatke prenositi društvu Google LLC u SAD. Prijenos se temelji na odluci Europske
-        komisije o primjerenosti (EU-US Data Privacy Framework).
-      </p>
-      <p>
-        Za točnije mjerenje oglasa (poboljšane konverzije), ako ste dali privolu za oglašavanje i pošaljete kontakt formu,
-        Googleu se može poslati kriptirani (hashirani) email i telefon iz forme. Google te podatke koristi samo za
-        povezivanje upita s oglasom na koji ste kliknuli.
+        Neki naši pružatelji usluga imaju sjedište u SAD-u ili ondje obrađuju podatke: Vercel Inc. (hosting),
+        Resend (slanje emaila iz kontakt forme) te Google LLC, kojemu Google Ireland Limited može prenositi podatke
+        (Google Analytics, Google Ads – samo uz vašu privolu). Prijenos se temelji na odluci Europske komisije o
+        primjerenosti (EU-US Data Privacy Framework) ili na standardnim ugovornim klauzulama, ovisno o pružatelju.
       </p>
 
       <h2>10. Maloljetnici</h2>

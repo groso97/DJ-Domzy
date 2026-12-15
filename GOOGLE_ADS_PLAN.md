@@ -31,9 +31,9 @@
 
 ---
 
-## STATUS (ažurirano 8.12.2026.)
+## STATUS (ažurirano 15.12.2026.)
 
-> **Sažetak:** GTM container `GTM-MSZV8M3N` je **objavljen 8.12.2026. u 11:14 kao Verzija 2 „Ads konverzije v1"** (11 oznaka, 4 okidača, 12 varijabli); QA u Pregledaj prošao. Slijedi: GA4 ključni događaj `generate_lead` → provjera poboljšanih konverzija u Adsu → test na mobitelu → nakon 24–48 h status konverzija → (E) tekstovi/pravno → (F) kampanje. Detalji u blokovima C i D ispod.
+> **Sažetak:** GTM container `GTM-MSZV8M3N` je **objavljen 8.12.2026. u 11:14 kao Verzija 2 „Ads konverzije v1"** (11 oznaka, 4 okidača, 12 varijabli); QA u Pregledaj prošao. **15.12.2026.:** `generate_lead` potvrđen u GA4 (stvarno vrijeme) i na Android mobitelu; poboljšane konverzije u Adsu postavljene na metodu Google upravitelj oznaka. Slijedi: GA4 zvjezdica za `generate_lead` (kad se pojavi u Nedavnim događajima) → nakon 24–48 h status konverzija → (E) tekstovi/pravno → (F) kampanje. Detalji u blokovima C i D ispod.
 
 Kod je gotov i objavljen na produkciji (PR #1, merge u `master`, Vercel build uspješan). Ostalo je konfiguriranje Googleovih alata i kampanja – to se ne radi u kodu.
 
@@ -114,9 +114,10 @@ Napravljeno u radnom prostoru i objavljeno:
 - [x] **Submit → Publish** napravljen: Verzija 2 „Ads konverzije v1", 8.12.2026. 11:14
 
 **ZA SUTRA – ostalo, redom:**
-- [ ] GA4 → Administracija → Događaji: `generate_lead` označiti kao **Ključni događaj**; u Adsu ostaju primarne samo izravne Ads konverzije (ne uvoziti GA4 key evente kao primarne – dupliranje)
-- [ ] Ads → Goals → Settings → Enhanced conversions: ON, metoda Google Tag Manager (blok C)
-- [ ] Test na pravom mobitelu (iOS Safari + Android Chrome); u pregledniku isključiti McAfee WebAdvisor pri testiranju
+- [ ] GA4 → Administracija → Događaji: `generate_lead` označiti kao **Ključni događaj** (zvjezdica na kartici *Nedavni događaji*); u Adsu ostaju primarne samo izravne Ads konverzije (ne uvoziti GA4 key evente kao primarne – dupliranje). **15.12.:** događaj je u izvješću U stvarnom vremenu (broj 3), ali se još ne pojavljuje na popisu događaja (odgoda do 24 h) – zvjezdicu kliknuti kasnije. Gumba "Novi ključni događaj" u ovoj verziji GA4 nema; "Izrada događaja" ne koristiti (stvara duplikat)
+- [x] Ads → Goals → Settings → Enhanced conversions: ON, metoda **Google upravitelj oznaka** (postavljeno 15.12.2026.)
+- [x] Test na mobitelu: **Android Chrome prošao 15.12.2026.** (baner, sticky traka, poziv, WhatsApp, forma, email s izvorom upita i gclid-om, `generate_lead` u GA4). iOS Safari nije testiran (nema uređaja) – po želji kasnije
+- [x] Provjera u pregledniku (15.12.): `generate_lead` u dataLayeru, GA4 zahtjev `en=generate_lead` status 204, privola `gcs=G111`, bez emaila/telefona u GA4 zahtjevu
 - [ ] Opcionalno: QA za privolu *denied* i neuspjelu formu (`generate_lead` se ne smije pojaviti)
 - ℹ️ Test lead iz QA-a (8.12.2026., poslan s testnim e-mailom i telefonom) stigao je vlasniku na mail i može se pojaviti kao konverzija u Adsu – ignorirati
 - [ ] Nakon 24–48 h u Adsu provjeriti da konverzije više nisu *Neprovjereno / Čekanje*; nakon par dana Goals → Settings → Enhanced conversions → Dijagnostika
@@ -128,11 +129,12 @@ Napravljeno u radnom prostoru i objavljeno:
 
 **E. Pravno i tekstovi (prije ili uz pokretanje)**
 - [ ] Pročitati i potvrditi tekstove landing stranica; `TODO(vlasnik)` u `config/landing-pages.ts` (odgovor o nastupima izvan Zagreba i putnim troškovima)
-- [ ] Pravni pregled `/kolacici` i `/privatnost` (uklonjeni `TODO(vlasnik)` komentari nakon pregleda)
-- [ ] Odluka: gclid u `sessionStorage` sprema se i bez privole za oglašavanje – po želji vezati uz privolu
+- [ ] Pravni pregled `/kolacici` i `/privatnost` (uklonjeni `TODO(vlasnik)` komentari nakon pregleda). **15.12.2026. usklađeno sa stvarnim stanjem (lokalno, nije objavljeno):** Vercel Analytics/Speed Insights opisani kao „bez kolačića“; izvor upita premješten pod oglašavanje; signali bez kolačića kod odbijanja; pravna osnova za upite = predugovorne radnje (ne privola); GA4 zadržavanje 14 mj.; međunarodni prijenos uključuje Vercel i Resend; poboljšane konverzije premještene u 1.3; ispravljen „Međunarodni“. Ostaje za pravnika: osnova prijenosa po pružatelju, rok čuvanja upita, OIB (upitnik 10.3)
+- [x] Odluka: gclid se **veže uz privolu za oglašavanje** (15.12.2026., lokalno, nije objavljeno): parametri se čitaju u memoriju, u `sessionStorage` spremaju tek uz `ad_storage = granted`, brišu se kod povlačenja privole; bez privole forma šalje UTM i ulaznu stranicu bez gclida, a email piše „Google Ads (bez privole za oglašavanje – gclid nije spremljen)“. Simulacija 4 scenarija prolazi, tsc/lint/build prolaze
 - [ ] Odluka: `aggregateRating` u JSON-LD (nije dodan bez potvrde)
 
 **F. Kampanje (sekcija 8 – oko 3–4 h)**
+- [x] **Paket za unos pripremljen 15.12.2026.:** [`GOOGLE_ADS_KAMPANJE.md`](GOOGLE_ADS_KAMPANJE.md) – negativna lista, kampanje 01/05/02/03/04, ključne riječi, RSA naslovi i opisi provjereni na limite, assets. Elementi označeni KLIJENT čekaju odgovore iz upitnika poslanog klijentu (PDF, 15.12.)
 - [ ] Negativna lista na razini računa (8.4)
 - [ ] Kampanje redom: **01 Domjenci** (sezona je sada) + **05 Brand** + **02 Vjenčanja**; kasnije 03 Rođendani i 04 Djevojačke/momačke
 - [ ] Search only, bez Search Partners / Display; lokacija Zagreb + županija + radijus 60–80 km, *Presence*; jezici hr + en
@@ -823,6 +825,8 @@ Plus imena poznatih DJ-eva / klubova ako se pojave u izvještaju *Search terms*.
 Na kampanji **01 – Domjenci** dodati negativno `vjenčanje`, `svadba`; na **02 – Vjenčanja** dodati `domjenak`, `firma` (da se kampanje ne preklapaju).
 
 ### 8.5 Oglasi (Responsive Search Ads)
+> ⚠️ Primjeri ispod su prvi nacrt i neki opisi prelaze 90 znakova. Za unos koristiti provjerene tekstove iz [`GOOGLE_ADS_KAMPANJE.md`](GOOGLE_ADS_KAMPANJE.md).
+
 Po ad grupi **1 RSA** s 12–15 naslova (max 30 znakova) i 4 opisa (max 90 znakova). Ključnu riječ staviti u barem 2–3 naslova. Pinati samo naslov 1 (ključna riječ) ako je potrebno.
 
 **Primjer – DJ za vjenčanje**

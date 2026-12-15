@@ -44,10 +44,12 @@ function buildSourceText(attribution?: Record<string, string>) {
       : a.wbraid
         ? `wbraid: ${a.wbraid}`
         : "";
-  const fromAds = Boolean(clickId) || a.utm_medium === "cpc";
+  // ad_click = the visit came from an ad, but the click id was dropped (no advertising consent).
+  const withoutConsent = !clickId && a.ad_click === "1";
+  const fromAds = Boolean(clickId) || withoutConsent || a.utm_medium === "cpc";
 
   const parts: string[] = [];
-  if (fromAds) parts.push("Google Ads");
+  if (fromAds) parts.push(withoutConsent ? "Google Ads (bez privole za oglašavanje – gclid nije spremljen)" : "Google Ads");
   else if (a.utm_source) parts.push(a.utm_medium ? `${a.utm_source} / ${a.utm_medium}` : a.utm_source);
   if (a.utm_campaign) parts.push(`kampanja: ${a.utm_campaign}`);
   if (a.utm_term) parts.push(`ključna riječ: ${a.utm_term}`);

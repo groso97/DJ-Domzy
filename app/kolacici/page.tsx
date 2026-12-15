@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const lastUpdated = "26. studenog 2026.";
+const lastUpdated = "15. prosinca 2026.";
 
 export default function CookiesPage() {
   return (
@@ -39,7 +39,7 @@ export default function CookiesPage() {
       <h2>Koje kolačiće koristimo?</h2>
       <p>Koristimo sljedeće:</p>
 
-      <h3>Nužno (uvijek uključeno)</h3>
+      <h3>Nužno i bez kolačića (uvijek uključeno)</h3>
       <CompanyInfoBox
         title="Lokalna pohrana – odluka o kolačićima"
         rows={[
@@ -53,25 +53,13 @@ export default function CookiesPage() {
       />
 
       <CompanyInfoBox
-        title="Session Storage – izvor posjeta"
+        title="Vercel Analytics i Speed Insights (bez kolačića)"
         rows={[
-          { label: "Naziv:", value: "djdomza-attribution" },
-          { label: "Svrha:", value: "Ako na stranicu dođete preko oglasa, pamtimo oznaku klika (npr. gclid) i UTM parametre kako bismo uz vaš upit mogli vidjeti iz koje kampanje je stigao." },
-          { label: "Trajanje:", value: "Do zatvaranja kartice preglednika." },
-          { label: "Prikupljeni podaci:", value: "Tehničke oznake iz adrese stranice; šalju se nama samo ako pošaljete kontakt formu." },
-          { label: "Treća strana:", value: "Ne." },
-        ]}
-        className="my-6"
-      />
-
-      <CompanyInfoBox
-        title="Vercel Analytics"
-        rows={[
-          { label: "Naziv:", value: "Vercel Analytics" },
-          { label: "Svrha:", value: "Anonimna statistika posjeta (broj posjeta, stranice)." },
-          { label: "Trajanje:", value: "Sesijski / kratkotrajni." },
-          { label: "Prikupljeni podaci:", value: "Anonimno (npr. broj pregleda, izvor)." },
-          { label: "Treća strana:", value: "Vercel (usluga hostanja). U skladu s GDPR-om." },
+          { label: "Naziv:", value: "Vercel Web Analytics, Vercel Speed Insights" },
+          { label: "Svrha:", value: "Anonimna statistika posjeta (broj posjeta, stranice) i mjerenje brzine učitavanja stranice." },
+          { label: "Trajanje:", value: "Ne postavljaju kolačiće niti išta pohranjuju na vašem uređaju." },
+          { label: "Prikupljeni podaci:", value: "Agregirani podaci o posjetima i brzini stranice; posjetitelj se ne identificira." },
+          { label: "Treća strana:", value: "Vercel Inc. (usluga hostanja)." },
         ]}
         className="my-6"
       />
@@ -102,6 +90,18 @@ export default function CookiesPage() {
         className="my-6"
       />
 
+      <CompanyInfoBox
+        title="Session Storage – izvor upita"
+        rows={[
+          { label: "Naziv:", value: "djdomza-attribution" },
+          { label: "Svrha:", value: "Ako na stranicu dođete preko oglasa, pamtimo oznaku klika (npr. gclid) i UTM parametre kako bismo uz vaš upit mogli vidjeti iz koje kampanje je stigao." },
+          { label: "Trajanje:", value: "Do zatvaranja kartice preglednika. Briše se odmah ako povučete privolu za oglašavanje." },
+          { label: "Prikupljeni podaci:", value: "Tehničke oznake iz adrese stranice; šalju se nama samo ako pošaljete kontakt formu. Bez privole za oglašavanje ništa se ne sprema, a uz upit šaljemo samo naziv kampanje i ulaznu stranicu, bez oznake klika." },
+          { label: "Treća strana:", value: "Ne." },
+        ]}
+        className="my-6"
+      />
+
       <h2>Što NE koristimo</h2>
       <div className="space-y-3 mb-6">
         {["Facebook Pixel"].map(
@@ -126,7 +126,8 @@ export default function CookiesPage() {
         <li><strong>Postavke</strong> – zasebno birate analitiku i oglašavanje te spremate odabir.</li>
       </ul>
       <p>
-        Do vaše odluke Google oznake ne postavljaju kolačiće. Odluku možete promijeniti ili povući u bilo kojem trenutku
+        Do vaše odluke Google oznake ne postavljaju kolačiće. Ako privolu odbijete, Google može zaprimiti samo osnovne
+        signale bez kolačića (npr. da je stranica posjećena), bez identifikatora preglednika. Odluku možete promijeniti ili povući u bilo kojem trenutku
         klikom na <strong>„Postavke kolačića“</strong> u podnožju stranice.
       </p>
 
