@@ -191,9 +191,9 @@ export function Contact({ defaultEventType = "" }: { defaultEventType?: string }
               <div className="flex items-start gap-3">
                 <Calendar className="h-6 w-6 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-lg">Dostupnost 2026</div>
+                  <div className="font-semibold text-lg">Dostupnost 2027</div>
                   <p className="text-sm md:text-base text-muted-foreground mt-2 leading-relaxed">
-                    Termini se brzo popunjavaju! Rezervirajte svoj datum na vrijeme.
+                    Većina termina u 2027. je još slobodna. Javite se na vrijeme i osigurajte svoj datum.
                   </p>
                 </div>
               </div>

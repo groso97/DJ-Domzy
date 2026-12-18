@@ -4,8 +4,9 @@ import type { LandingPageData } from "@/types";
  * Content for the service landing pages (Google Ads final URLs).
  *
  * RULE: only claims that already exist elsewhere on the site are used (50+ evenata, 8+ godina,
- * Pioneer oprema, razglas, ZAMP, odgovor unutar 24 h, recenzije). Anything uncertain is marked
- * with TODO(vlasnik) and must be confirmed before going live.
+ * Pioneer oprema, razglas, ZAMP, odgovor unutar 24 h, recenzije) or were confirmed by the owner
+ * in the questionnaire. Anything uncertain is marked with TODO(vlasnik) and must be confirmed
+ * before going live.
  */
 
 const steps: LandingPageData["steps"] = [
@@ -26,12 +27,13 @@ const steps: LandingPageData["steps"] = [
   },
 ];
 
-// TODO(vlasnik): potvrditi odgovor o nastupima izvan Zagreba (lokacije su preuzete iz recenzija:
-// Duga Resa, Otočac) i dodati informaciju o putnim troškovima ako ih ima.
+// Potvrđeno u upitniku klijenta (15.–18.12.2026., pitanja 1.1–1.4): nastupa po cijeloj Hrvatskoj
+// (najčešće Zagreb i okolica), putni troškovi se naplaćuju za udaljenosti veće od 50 km
+// (cijena po kilometru + smještaj za daleke nastupe), nastupa i za goste iz dijaspore.
 const faqLocation = {
   question: "Nastupate li i izvan Zagreba?",
   answer:
-    "Da, nastupi su održani i izvan Zagreba (npr. Duga Resa, Otočac). Javite mi lokaciju svog događaja i datum, pa ćemo zajedno dogovoriti sve detalje.",
+    "Da. Najčešće nastupam u Zagrebu i okolici, ali dolazim na događaje diljem Hrvatske. Za udaljenosti veće od 50 km naplaćuju se putni troškovi (po kilometru), a za daleke nastupe i smještaj. Javite mi lokaciju i datum pa dogovaramo detalje.",
 };
 
 const faqOffer = {

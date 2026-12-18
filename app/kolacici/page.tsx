@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const lastUpdated = "15. prosinca 2026.";
+const lastUpdated = "18. prosinca 2026.";
 
 export default function CookiesPage() {
   return (
@@ -129,6 +129,12 @@ export default function CookiesPage() {
         Do vaše odluke Google oznake ne postavljaju kolačiće. Ako privolu odbijete, Google može zaprimiti samo osnovne
         signale bez kolačića (npr. da je stranica posjećena), bez identifikatora preglednika. Odluku možete promijeniti ili povući u bilo kojem trenutku
         klikom na <strong>„Postavke kolačića“</strong> u podnožju stranice.
+      </p>
+      <p>
+        Više o tome kako Google koristi podatke s web-lokacija koje koriste njegove usluge pročitajte na stranici{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          Kako Google koristi podatke
+        </a>.
       </p>
 
       <h2>Kako upravljati kolačićima?</h2>

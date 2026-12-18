@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   description: "Politika privatnosti DJ Domza web stranice",
 };
 
-const lastUpdated = "15. prosinca 2026.";
+const lastUpdated = "18. prosinca 2026.";
 
-// TODO(vlasnik): dodati OIB obrta (upitnik klijentu, pitanje 10.3).
 const companyRows = [
   { label: "Pravno ime:", value: "DJ Domza eventi, obrt za usluge, vl. Domagoj Jakopović" },
   { label: "Trgovačko ime:", value: "DJ Domza" },
+  { label: "OIB:", value: "53942124162" },
   { label: "Adresa:", value: "Kikićeva ulica 12, 10000 Zagreb" },
   { label: "Email:", value: siteConfig.contact.email },
 ];
@@ -109,6 +109,12 @@ export default function PrivacyPage() {
         pružanju usluge, i to uz ugovorne obveze povjerljivosti i zaštite podataka. To su, među ostalima, pružatelj hostinga (Vercel), pružatelj usluge slanja emaila (Resend) te – uz vašu privolu – Google Ireland Limited (Google Analytics, Google Ads, Google Tag Manager). Možemo
         otkriti podatke ako to zakon zahtijeva ili za zaštitu naših prava.
       </p>
+      <p>
+        Kako Google koristi podatke prikupljene putem svojih usluga na web-lokacijama poput ove opisano je na stranici{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          Kako Google koristi podatke
+        </a>.
+      </p>
 
       <h2>6. Zadržavanje podataka</h2>
       <p>
@@ -174,7 +180,9 @@ export default function PrivacyPage() {
         rows={[
           { label: "Pravno ime:", value: "DJ Domza eventi, obrt za usluge" },
           { label: "Adresa:", value: "Kikićeva ulica 12, 10000 Zagreb" },
+          { label: "OIB:", value: "53942124162" },
           { label: "Email:", value: siteConfig.contact.email },
+          { label: "Email za pitanja o privatnosti:", value: "djdomza@gmail.com" },
         ]}
         className="my-6"
       />

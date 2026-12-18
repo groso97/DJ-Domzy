@@ -6,27 +6,40 @@
 >
 > **Bez simbola ★ i bez uskličnika u naslovima** – Google ih odbija. Nije dodana nijedna cijena; ako klijent želi „od … €“ (pitanje 2.2), dodajemo naslov tipa „DJ za vjenčanje od X €“ i price asset.
 
-## Što ovisi o klijentu (popuniti prije pokretanja)
+## Odluke klijenta (upitnik zaprimljen 18.12.2026.) – ZAKLJUČENO
 
-| Odluka | Pitanje iz upitnika | Gdje se koristi |
+| Tema | Odgovor klijenta | Posljedica za kampanje |
 |---|---|---|
-| Dnevni budžet po kampanji | 6.1 | Postavke svake kampanje |
-| Završni datum kampanje 01 Domjenci | 3.1 | Postavke kampanje 01 |
-| Slobodni termini u prosincu, last minute | 3.2, 3.3 | 2 naslova i 1 opis u 01 |
-| Termini za 2027. | 3.4 | 1 naslov u 02 |
-| Područje i radijus | 1.1–1.3 | Lokacija svih kampanja |
-| Bez skrivenih troškova, mikrofon za govore | tablica 7 | 2 callouta |
-| Sati za telefon | 8.1 | Call asset (raspored) |
-| Logo i fotografije | 9.1 | Image assets, logo |
-| Dječji rođendani | 4.2 | Negativne riječi u 03 |
+| **Početak oglašavanja** | **2.1.2027.** (dodatno rečeno usmeno) | Sezona božićnih domjenaka je završila → **kampanja 01 Domjenci se NE pokreće** (ostaje u dokumentu za sljedeću sezonu, jesen 2027.) |
+| **Fokus** | Većinom **vjenčanja** i **djevojačke/momačke** (upitnik 4.1: 1. vjenčanja, 2. domjenci, 3. rođendani, 4. djevojačke/momačke) | Pokrećemo **02 Vjenčanja + 04 Djevojačke/momačke + 05 Brand** |
+| **Budžet (6.1)** | Max 150–200 €/mj, **radije 150 €** (usmeno). Povećanje u sezoni samo uz njegovu potvrdu (6.2) | Ukupno **~5 €/dan (≈150 €/mj)**: 02 = 3 €, 04 = 1,5 €, 05 = 0,5 €. Ne povećavati bez potvrde |
+| Cijene u oglasu (2.2) | **Ne**, samo „zatražite ponudu“ | Bez cijene u naslovima, **bez price asseta** |
+| Cijene „od“ (2.1) | Vjenčanje 1000 €, domjenak 500 €, rođendan 400 €, djevojačka/momačka 400 €, ostalo 400 € (min. angažman 3 h / 250 €; dodatni sat 50 €) | Samo za izračun isplativosti, ne ide u oglase |
+| Područje (1.1–1.3) | Cijela Hrvatska; rado: Zagreb i okolica, Karlovac, Dugo Selo, Sesvete, Velika Gorica; putni troškovi za udaljenosti > 50 km (po km + smještaj); nastupa i za dijasporu (1.4) | Lokacija: Zagreb + Zagrebačka županija + Karlovačka županija (radijus ~60–80 km); jezici hr + en. Na ovom budžetu **ne širiti na cijelu Hrvatsku** |
+| Last minute (3.3) | Da | Naslov „Last minute? Javite se“ smije; opis 4 u kampanji 01 smije |
+| Slobodni termini prosinac (3.2) | „Ovisi o upitu“ | **Ne** koristiti „Slobodni termini u prosincu“ |
+| Termini 2027. (3.4) | **Većina slobodna** | **Ne** koristiti „Termini za 2027. se pune“ (izbačeno iz 02) |
+| Kapacitet (3.5) | 2–3 događaja tjedno, uglavnom petak i subota | Dovoljno za mali budžet; ništa ne ograničavamo |
+| Dječji rođendani (4.2) | Nema ograničenja („za sve sam raspoloživ“) | Iz kampanje 03 **maknute** negativne „dječji / za djecu“ |
+| Tvrdnje (tablica 7) | **Sve potvrđeno** (8+ god., 50+ evenata, 24 h, Pioneer, ZAMP, glazba unaprijed, mikrofon za govore uključen, bez skrivenih troškova) | Callouti „Bez skrivenih troškova“ i „Mikrofon za govore“ smiju |
+| Ocjena 5★ (7.1) | Da, recenzije su stvarne | Smije se isticati |
+| Sati za telefon (8.1) | **7–22 h** | Call asset: raspored 7:00–22:00 |
+| Logo / fotografije (9.1) | Logo i 4–6 fotografija iz projekta, **dopuštenje za korištenje dano** (usmeno); videa nema | Pripremljeno u `ads-assets/` (vidi dolje) |
+| Vrijednost upita (5.1, 5.3) | Nije odgovoreno; 5.2: 2 od 10 upita završi rezervacijom | Vidi napomenu o vrijednosti konverzije niže |
+| Pravni pregled (10.5) | **Treba pregled** | Ostaje otvoreno (pravnik) |
+| Podaci o tvrtki (10.x) | Dj Domza eventi, Kikićeva 12 Zagreb, OIB 53942124162, privatnost: djdomza@gmail.com | **Upisano u kod** (`/privatnost`) |
+
+**Napomena o vrijednosti konverzije:** klijent zatvara ~2 od 10 upita; uz cijene od 1000 € (vjenčanje) / 400 € (djevojačka/momačka) to je ~200 € odnosno ~80 € očekivane vrijednosti po upitu. Trenutnih 50 € za „Upit – kontakt forma“ je razumna sredina, pa **vrijednosti ne treba mijenjati** za početak. S budžetom od 150 €/mj ne očekivati više od ~5–10 klikova i ~0–2 upita tjedno u fazi učenja; prvi zaključci tek nakon 4+ tjedna.
 
 ## Redoslijed unosa
 
+**Odluka od 18.12.2026.: pokretanje 2.1.2027.; kampanje 02 Vjenčanja + 04 Djevojačke/momačke + 05 Brand, ukupno ~5 €/dan (150 €/mj). Kampanje 01 i 03 se ne pokreću.** Unos pripremiti 30.–31.12. (kampanje u Adsu zakazati s početnim datumom 2.1.2027.), da se u Adsu odobrenja oglasa riješe prije starta.
+
 1. **Popis negativnih ključnih riječi** (račun) – Alati → Zajednička biblioteka → Popisi negativnih ključnih riječi.
-2. **Kampanja 01 – Domjenci** (2 ad grupe) i **05 – Brand** – pokrenuti zajedno.
+2. **Kampanja 02 – Vjenčanja** (2 ad grupe), **04 – Djevojačke i momačke** i **05 – Brand** – pokrenuti zajedno.
 3. **Assets na razini računa** (sitelinks, callouts, structured snippets, poziv, slike).
-4. QA (sekcija 11 plana) → pokretanje.
-5. Nakon tjedan dana: **02 – Vjenčanja**. Kasnije **03** i **04** (ako budžet dopusti; ispod 15 €/dan ukupno – samo 01, 02, 05).
+4. QA (sekcija 11 plana) → pokretanje 2.1.2027.
+5. Kampanja **01 Domjenci** – jesen 2027. (sezona božićnih domjenaka); **03 Rođendani** – tek ako budžet naraste iznad ~10 €/dan.
 
 ## Zajedničke postavke (sve kampanje)
 
@@ -35,7 +48,7 @@
 | Cilj kampanje | Potencijalni klijenti (Leads) → konverzije: Upit – kontakt forma, Klik na telefon, Klik na WhatsApp |
 | Vrsta | Pretraživačka mreža (Search) |
 | Mreže | **Odznačiti** Search Partners i Display mrežu |
-| Lokacija | Grad Zagreb + Zagrebačka županija + radijus 60–80 km oko Zagreba (⚠️ **KLIJENT**, 1.1–1.2) |
+| Lokacija | Grad Zagreb + Zagrebačka županija + Karlovac (radijus ~60–80 km oko Zagreba); klijent nastupa i po cijeloj Hrvatskoj, ali na budžetu od 150 €/mj ne širiti |
 | Opcije lokacije | **Prisutnost: osobe na uključenim lokacijama ili koje se ondje redovito nalaze** (NE „prisutnost ili interes“) |
 | Jezici | hrvatski, engleski |
 | Raspored | 0–24 h (prilagoditi nakon 4–6 tjedana) |
@@ -103,8 +116,8 @@ wikipedia
 
 | | |
 |---|---|
-| Kada | ODMAH (sezona). Završni datum: odgovor klijenta (pitanje 3.1); prijedlog 10.1.2027., jer se novogodišnji domjenci održavaju i u siječnju. |
-| Budžet | 10–15 €/dan (konačno prema odgovoru klijenta, pitanje 6.1) |
+| Kada | **NE POKREĆE SE u siječnju 2027.** (klijent: oglasi od 2.1.2027. za vjenčanja i privatne događaje; sezona domjenaka je gotova). Sadržaj ostaje za jesen 2027. |
+| Budžet | (kad se pokrene) 10–15 €/dan – ne uklapa se u budžet od 150 €/mj |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 1,20 € |
 
 **Negativne ključne riječi kampanje** (da se kampanje ne preklapaju):
@@ -160,8 +173,8 @@ momacka
 | 11 | Autorska prava – ZAMP | 21 |  |
 | 12 | Profesionalni razglas | 21 |  |
 | 13 | Zagreb i okolica | 16 |  |
-| 14 | Slobodni termini u prosincu | 27 | ⚠️ **KLIJENT** samo ako ima slobodnih termina (3.2) |
-| 15 | Last minute? Javite se | 22 | ⚠️ **KLIJENT** samo ako prihvaća last minute (3.3) |
+| 14 | Slobodni termini u prosincu | 27 | ❌ NE koristiti – klijent: „ovisi o upitu“ (3.2) |
+| 15 | Last minute? Javite se | 22 | ✅ klijent prihvaća last minute (3.3) |
 
 **Opisi** (max 90):
 
@@ -170,7 +183,7 @@ momacka
 | 1 | Profesionalna glazbena pratnja za božićne i poslovne domjenke. Provjerite slobodan termin. | 90 |  |
 | 2 | Od ugodne pozadine za večeru do rasplesanog partyja – balans koji odgovara svim kolegama. | 89 |  |
 | 3 | Glazbu usklađujem sa smjernicama tvrtke i protokolom večeri. Ponuda u 24 h, bez obveze. | 87 |  |
-| 4 | Otkazao vam je bend? Uskačem i u zadnji čas. Nazovite ili pošaljite upit još danas. | 83 | ⚠️ **KLIJENT** samo ako prihvaća last minute (3.3); inače zamijeniti opisom ispod |
+| 4 | Otkazao vam je bend? Uskačem i u zadnji čas. Nazovite ili pošaljite upit još danas. | 83 | ✅ klijent prihvaća last minute (3.3) |
 | 5 | Pioneer DJ oprema i profesionalni razglas. Pogledajte recenzije tvrtki i zatražite ponudu. | 90 | rezervni opis |
 
 ### Ad grupa: Poslovni / firma / team building
@@ -224,8 +237,8 @@ momacka
 
 | | |
 |---|---|
-| Kada | ODMAH, zajedno s kampanjom 01. Bez završnog datuma. |
-| Budžet | 1–2 €/dan |
+| Kada | **2.1.2027.**, zajedno s 02 i 04. Bez završnog datuma. |
+| Budžet | **0,5 €/dan** (uklapa se u 150 €/mj; brand pretrage su rijetke) |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 0,50 € |
 
 ### Ad grupa: DJ Domza
@@ -273,8 +286,8 @@ momacka
 
 | | |
 |---|---|
-| Kada | Nakon što se 01 stabilizira (oko tjedan dana), najkasnije početkom siječnja – glavna sezona rezervacija je siječanj–travanj. |
-| Budžet | 10–15 €/dan (pojačati u siječnju–travnju, uz potvrdu klijenta, pitanje 6.2) |
+| Kada | **2.1.2027.** (prva kampanja koja ide uživo; glavna sezona rezervacija je siječanj–travanj). |
+| Budžet | **3 €/dan** (dio ukupnog budžeta 150 €/mj). Povećanje u sezoni samo uz potvrdu klijenta (6.2) |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 1,50 € |
 
 **Negativne ključne riječi kampanje** (da se kampanje ne preklapaju):
@@ -326,7 +339,7 @@ rodendan
 | 12 | Profesionalni razglas | 21 |  |
 | 13 | Provjerite slobodan termin | 26 |  |
 | 14 | Zagreb i okolica | 16 |  |
-| 15 | Termini za 2027. se pune | 24 | ⚠️ **KLIJENT** samo ako je većina termina zauzeta (3.4) |
+| 15 | Last minute? Javite se | 22 | ✅ umjesto „Termini za 2027. se pune“ – klijent: većina termina za 2027. je slobodna (3.4), pa tvrdnja o popunjavanju NIJE istinita |
 
 **Opisi** (max 90):
 
@@ -358,8 +371,8 @@ rodendan
 
 | | |
 |---|---|
-| Kada | Kasnije, kad ukupni budžet dopusti (plan: ako je budžet ispod 15 €/dan, ne pokretati). |
-| Budžet | 5 €/dan |
+| Kada | **Ne pokreće se u prvoj fazi** (budžet 150 €/mj; rođendani su 3. prioritet klijenta). Tek ako budžet naraste. |
+| Budžet | 5 €/dan (kad se pokrene) |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 1,00 € |
 
 **Negativne ključne riječi kampanje** (da se kampanje ne preklapaju):
@@ -368,11 +381,8 @@ rodendan
 vjenčanje
 svadba
 domjenak
-dječji
-djecji
-za djecu
 ```
-⚠️ **KLIJENT** „dječji / za djecu“ samo ako ne radi dječje rođendane (4.2)
+Klijent nema ograničenja (4.2: „za sve sam raspoloživ“), pa su „dječji / za djecu“ maknute iz negativnih. Ako se ipak ne želi dječje rođendane, vratiti: dječji, djecji, za djecu.
 
 ### Ad grupa: DJ za rođendan
 
@@ -425,8 +435,8 @@ za djecu
 
 | | |
 |---|---|
-| Kada | Kasnije – sezona je proljeće i ljeto (prije vjenčanja). |
-| Budžet | 5 €/dan |
+| Kada | **2.1.2027.** zajedno s 02 (klijent: fokus na vjenčanja i djevojačke/momačke). |
+| Budžet | **1,5 €/dan** (dio ukupnog budžeta 150 €/mj). Ako se pokaže preskupo za učenje, pauzirati do proljeća i prebaciti na 02 |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 1,00 € |
 
 **Negativne ključne riječi kampanje** (da se kampanje ne preklapaju):
@@ -506,8 +516,8 @@ rodjendan
 - Autorska prava (ZAMP) (21)
 - Ponuda bez obveze (17)
 - Glazba po vašim željama (23)
-- Bez skrivenih troškova (22) – ⚠️ **KLIJENT** tablica 7
-- Mikrofon za govore (18) – ⚠️ **KLIJENT** tablica 7
+- Bez skrivenih troškova (22) – ✅ potvrdio klijent (tablica 7)
+- Mikrofon za govore (18) – ✅ potvrdio klijent (tablica 7; mikrofon za govore je uključen u cijenu)
 
 ### Structured snippet
 
@@ -518,16 +528,17 @@ rodjendan
 
 | Asset | Sadržaj |
 |---|---|
-| Poziv | +385 99 424 2425; raspored samo u satima kad se klijent javlja (⚠️ **KLIJENT**, 8.1); izvješćivanje o pozivima uključeno ako je dostupno |
+| Poziv | +385 99 424 2425; raspored **pon–ned 7:00–22:00** (klijent 8.1); izvješćivanje o pozivima uključeno ako je dostupno |
 | Naziv tvrtke | DJ Domza |
-| Logo | ⚠️ **KLIJENT** (9.1); traži Googleovu provjeru oglašivača (podaci iz 10.1–10.3) |
-| Slike | Iz `public/gallery/`: `dj-domza-nastup.jpg`, `dj-domza-pult.jpg`, `dj-domza-pioneer.jpg`, `dj-domza-mikrofon.jpg`, `dj-domza-adventski-event.jpg` (adventska – posebno za kampanju 01). Formati 1:1 i 1,91:1; Ads ih sam izreže. ⚠️ **KLIJENT** za dopuštenje i dodatne fotke (9.1) |
+| Logo | `ads-assets/logo-1x1.png` (1200×1200) i `ads-assets/logo-4x1.png` (1600×400). Google ne prima SVG pa su izvedeni iz `public/logo-djdomza.svg` na tamnoj pozadini (logo je bijel). Provjera oglašivača: podaci iz 10.1–10.3 (Dj Domza eventi, Kikićeva 12 Zagreb, OIB 53942124162) |
+| Slike | **Gotove u `ads-assets/`** (iz `public/gallery/`, dopuštenje klijenta dano): `nastup-*`, `mikrofon-*`, `pioneer-*`, svaka u 1:1 (1200×1200) i 1,91:1 (1200×628). Preostale dvije fotke (`pult`, `adventski-event`) su lošije kvalitete ili sezonske pa se ne koriste. Videa nema |
 | Lokacija | Već povezano (Google Business Profile klijenta, 1 lokacija) – ništa ne treba raditi; samo provjeriti da je profil verificiran i točan |
-| Cijena (price asset) | Samo ako klijent želi cijene u oglasu (2.2, 2.3) |
+| Cijena (price asset) | **Ne** – klijent ne želi cijenu u oglasu (2.2, 2.3) |
 
 ## Prije pokretanja – brza provjera
 
-- [ ] Svi ⚠️ **KLIJENT** elementi potvrđeni ili izbačeni
+- [x] Svi ⚠️ **KLIJENT** elementi potvrđeni ili izbačeni (upitnik 18.12.2026.; vidi tablicu „Odluke klijenta“ na vrhu)
+- [ ] Kampanje imaju početni datum **2.1.2027.**; ukupni dnevni budžet ≤ 5 € (02 = 3, 04 = 1,5, 05 = 0,5)
 - [ ] Popis negativnih riječi primijenjen na sve kampanje
 - [ ] Search Partners i Display isključeni; lokacija = Prisutnost
 - [ ] Konverzije u Adsu imaju status „Bilježi konverzije“ (ne „Neprovjereno“)
