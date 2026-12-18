@@ -17,7 +17,6 @@ const lastUpdated = "18. prosinca 2026.";
 
 export default function CookiesPage() {
   return (
-    // TODO(vlasnik): pravni pregled prije objave (nacrt teksta za GA4 / Google Ads / Consent Mode)
     <LegalPageLayout
       title="Kolačići"
       breadcrumbLabel="Kolačići"

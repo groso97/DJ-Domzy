@@ -21,7 +21,6 @@ const companyRows = [
 
 export default function PrivacyPage() {
   return (
-    // TODO(vlasnik): pravni pregled prije objave (nacrt teksta za Google Analytics / Google Ads / izvor upita)
     <LegalPageLayout
       title="Politika privatnosti"
       breadcrumbLabel="Politika privatnosti"
@@ -119,9 +118,21 @@ export default function PrivacyPage() {
       <h2>6. Zadržavanje podataka</h2>
       <p>
         Osobne podatke zadržavamo samo onoliko dugo koliko je potrebno za ispunjenje svrhe
-        za koju su prikupljeni ili koliko zakon zahtijeva. Podatke iz kontakt forme obično
-        zadržavamo dok traje komunikacija ili rezervacija, te u razumnom roku nakon završetka
-        suradnje, osim ako zakon ne zahtijeva dulje čuvanje.
+        za koju su prikupljeni ili koliko zakon zahtijeva. Podatke iz kontakt forme čuvamo ovako:
+      </p>
+      <ul>
+        <li>
+          <strong>Upit koji nije završio rezervacijom:</strong> 12 mjeseci od zadnje komunikacije, nakon čega se
+          podaci brišu. Taj rok postoji jer se vjenčanja i veći događaji često dogovaraju i godinu dana unaprijed.
+        </li>
+        <li>
+          <strong>Dogovoren događaj:</strong> do 5 godina nakon događaja (opći rok zastare potraživanja prema
+          Zakonu o obveznim odnosima), radi zaštite pravnih zahtjeva. Računovodstvenu dokumentaciju (npr. račune)
+          čuvamo onoliko koliko propisuju računovodstveni i porezni propisi.
+        </li>
+      </ul>
+      <p>
+        Brisanje podataka i prije isteka tih rokova možete zatražiti u skladu s pravima opisanima u odjeljku 7.
       </p>
       <p>
         Podaci u Google Analyticsu (uz vašu privolu) čuvaju se 14 mjeseci, nakon čega se automatski brišu.
@@ -149,7 +160,6 @@ export default function PrivacyPage() {
       </p>
 
       <h2>9. Međunarodni prijenos</h2>
-      {/* TODO(vlasnik): pravnik neka potvrdi osnovu prijenosa za svakog pružatelja (Vercel, Resend, Google). */}
       <p>
         Neki naši pružatelji usluga imaju sjedište u SAD-u ili ondje obrađuju podatke: Vercel Inc. (hosting),
         Resend (slanje emaila iz kontakt forme) te Google LLC, kojemu Google Ireland Limited može prenositi podatke
