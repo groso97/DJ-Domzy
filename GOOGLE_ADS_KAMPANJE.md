@@ -10,7 +10,7 @@
 
 | Tema | Odgovor klijenta | Posljedica za kampanje |
 |---|---|---|
-| **Početak oglašavanja** | **2.1.2027.** (dodatno rečeno usmeno) | Sezona božićnih domjenaka je završila → **kampanja 01 Domjenci se NE pokreće** (ostaje u dokumentu za sljedeću sezonu, jesen 2027.) |
+| **Početak oglašavanja** | klijent: **2.1.2027.** (usmeno); **stvarno postavljeno: 4.1.2027.** (odluka 21.12.2026., ponedjeljak) | Sezona božićnih domjenaka je završila → **kampanja 01 Domjenci se NE pokreće** (ostaje u dokumentu za sljedeću sezonu, jesen 2027.) |
 | **Fokus** | Većinom **vjenčanja** i **djevojačke/momačke** (upitnik 4.1: 1. vjenčanja, 2. domjenci, 3. rođendani, 4. djevojačke/momačke) | Pokrećemo **02 Vjenčanja + 04 Djevojačke/momačke + 05 Brand** |
 | **Budžet (6.1)** | Max 150–200 €/mj, **radije 150 €** (usmeno). Povećanje u sezoni samo uz njegovu potvrdu (6.2) | Ukupno **~5 €/dan (≈150 €/mj)**: 02 = 3 €, 04 = 1,5 €, 05 = 0,5 €. Ne povećavati bez potvrde |
 | Cijene u oglasu (2.2) | **Ne**, samo „zatražite ponudu“ | Bez cijene u naslovima, **bez price asseta** |
@@ -33,12 +33,12 @@
 
 ## Redoslijed unosa
 
-**Odluka od 18.12.2026.: pokretanje 2.1.2027.; kampanje 02 Vjenčanja + 04 Djevojačke/momačke + 05 Brand, ukupno ~5 €/dan (150 €/mj). Kampanje 01 i 03 se ne pokreću.** Unos pripremiti 30.–31.12. (kampanje u Adsu zakazati s početnim datumom 2.1.2027.), da se u Adsu odobrenja oglasa riješe prije starta.
+**Odluka od 18.12.2026.: pokretanje 4.1.2027.; kampanje 02 Vjenčanja + 04 Djevojačke/momačke + 05 Brand, ukupno ~5 €/dan (150 €/mj). Kampanje 01 i 03 se ne pokreću.** Unos pripremiti 30.–31.12. (kampanje u Adsu zakazati s početnim datumom 4.1.2027.), da se u Adsu odobrenja oglasa riješe prije starta.
 
-1. **Popis negativnih ključnih riječi** (račun) – Alati → Zajednička biblioteka → Popisi negativnih ključnih riječi.
+1. **Popis negativnih ključnih riječi** (račun) – Alati → Biblioteka za dijeljenje → Popisi negativnih ključnih riječi.
 2. **Kampanja 02 – Vjenčanja** (2 ad grupe), **04 – Djevojačke i momačke** i **05 – Brand** – pokrenuti zajedno.
 3. **Assets na razini računa** (sitelinks, callouts, structured snippets, poziv, slike).
-4. QA (sekcija 11 plana) → pokretanje 2.1.2027.
+4. QA (sekcija 11 plana) → pokretanje 4.1.2027.
 5. Kampanja **01 Domjenci** – jesen 2027. (sezona božićnih domjenaka); **03 Rođendani** – tek ako budžet naraste iznad ~10 €/dan.
 
 ## Zajedničke postavke (sve kampanje)
@@ -237,7 +237,7 @@ momacka
 
 | | |
 |---|---|
-| Kada | **2.1.2027.**, zajedno s 02 i 04. Bez završnog datuma. |
+| Kada | **4.1.2027.**, zajedno s 02 i 04. Bez završnog datuma. |
 | Budžet | **0,5 €/dan** (uklapa se u 150 €/mj; brand pretrage su rijetke) |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 0,50 € |
 
@@ -286,7 +286,7 @@ momacka
 
 | | |
 |---|---|
-| Kada | **2.1.2027.** (prva kampanja koja ide uživo; glavna sezona rezervacija je siječanj–travanj). |
+| Kada | **4.1.2027.** (prva kampanja koja ide uživo; glavna sezona rezervacija je siječanj–travanj). |
 | Budžet | **3 €/dan** (dio ukupnog budžeta 150 €/mj). Povećanje u sezoni samo uz potvrdu klijenta (6.2) |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 1,50 € |
 
@@ -435,7 +435,7 @@ Klijent nema ograničenja (4.2: „za sve sam raspoloživ“), pa su „dječji 
 
 | | |
 |---|---|
-| Kada | **2.1.2027.** zajedno s 02 (klijent: fokus na vjenčanja i djevojačke/momačke). |
+| Kada | **4.1.2027.** zajedno s 02 (klijent: fokus na vjenčanja i djevojačke/momačke). |
 | Budžet | **1,5 €/dan** (dio ukupnog budžeta 150 €/mj). Ako se pokaže preskupo za učenje, pauzirati do proljeća i prebaciti na 02 |
 | Licitiranje | Maksimiziraj klikove, ograničenje maks. CPC 1,00 € |
 
@@ -538,7 +538,7 @@ rodjendan
 ## Prije pokretanja – brza provjera
 
 - [x] Svi ⚠️ **KLIJENT** elementi potvrđeni ili izbačeni (upitnik 18.12.2026.; vidi tablicu „Odluke klijenta“ na vrhu)
-- [ ] Kampanje imaju početni datum **2.1.2027.**; ukupni dnevni budžet ≤ 5 € (02 = 3, 04 = 1,5, 05 = 0,5)
+- [ ] Kampanje imaju početni datum **4.1.2027.**; ukupni dnevni budžet ≤ 5 € (02 = 3, 04 = 1,5, 05 = 0,5)
 - [ ] Popis negativnih riječi primijenjen na sve kampanje
 - [ ] Search Partners i Display isključeni; lokacija = Prisutnost
 - [ ] Konverzije u Adsu imaju status „Bilježi konverzije“ (ne „Neprovjereno“)
