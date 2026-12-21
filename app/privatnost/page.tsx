@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/constants";
 export const metadata: Metadata = {
   title: "Politika privatnosti",
   description: "Politika privatnosti DJ Domza web stranice",
+  alternates: { canonical: "/privatnost" },
 };
 
 const lastUpdated = "18. prosinca 2026.";

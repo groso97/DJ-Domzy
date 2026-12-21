@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/constants";
 export const metadata: Metadata = {
   title: "Uvjeti korištenja",
   description: "Uvjeti korištenja DJ Domza web stranice",
+  alternates: { canonical: "/uvjeti" },
 };
 
 const lastUpdated = "30. siječnja 2026.";
